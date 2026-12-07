@@ -684,7 +684,7 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
                 <FileText className="size-4" />
                 <span>Resume / CV</span>
                 <span className="text-[10px] font-mono-tight uppercase px-1.5 py-0.5 rounded-full bg-primary/20 text-primary group-hover:bg-primary-foreground/20 group-hover:text-primary-foreground">
-                  2 Tracks
+                  PDF
                 </span>
               </button>
 
@@ -1603,8 +1603,8 @@ function Recognition() {
 function Contact({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => void }) {
   const channels = [
     {
-      label: "Download Resumes (PDF)",
-      v: "AI-Assisted Engineer & Core Backend (2 Tracks)",
+      label: "Download Resume (PDF)",
+      v: "Backend · Full-Stack · Fineract · AI-Assisted",
       onClick: () => onOpenResume("ai"),
       icon: "📄",
       isAction: true,

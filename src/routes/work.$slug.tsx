@@ -342,7 +342,7 @@ function ProjectPage() {
                 Open to work
               </div>
               <p className="text-sm text-foreground/90 mb-4">
-                Hiring for a similar engagement? Let's talk or review my tailored resumes.
+                Hiring for a similar engagement? Let's talk or review my resume.
               </p>
               <div className="flex flex-col gap-2">
                 <Link
