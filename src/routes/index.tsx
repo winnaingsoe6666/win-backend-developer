@@ -1186,7 +1186,7 @@ const AI_CAPABILITIES = [
     badge: "Tooling & Velocity",
     enTitle: "AI Tooling Mastery & Engineering Velocity",
     desc: "Leverage Claude Code, Cursor, custom MCP tools, and subagents for autonomous GSD (Get Stuff Done) execution, backed by 10 completed Anthropic Academy courses, the DataCamp AI Engineer for Developers certification, and Vibe Code Tours Cohort 1.",
-    tags: ["Claude Code CLI", "Cursor", "Superpowers", "9 Anthropic Courses", "Vibe Code Tours"],
+    tags: ["Claude Code CLI", "Cursor", "Superpowers", "10 Anthropic Courses", "Vibe Code Tours"],
   },
 ];
 
