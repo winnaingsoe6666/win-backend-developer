@@ -53,10 +53,9 @@ function slugForProject(name: string): string | undefined {
   return undefined;
 }
 
-const PAGE_TITLE =
-  "Win Naing Soe — Senior Software Engineer · AI-Assisted Engineering & Core Banking";
+const PAGE_TITLE = "Win Naing Soe — Senior Software Engineer · Backend, Full-Stack & AI-Assisted";
 const PAGE_DESCRIPTION =
-  "Senior Software Engineer with 6+ years building mission-critical core banking, stock-exchange operations, and AI-accelerated delivery systems. Claude Code · MCP · Subagents · SpecKit · Java · Spring Boot · PostgreSQL · Oracle.";
+  "Senior Software Engineer with 6+ years building core banking (Apache Fineract), stock-exchange and Enterprise ERP systems. Java · Spring Boot · PostgreSQL · Oracle · Angular · React · Claude Code · MCP.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -645,7 +644,7 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
           <div className="lg:col-span-7">
             <p className="font-mono-tight text-xs uppercase tracking-[0.25em] text-primary mb-3 flex items-center gap-3">
               <span className="inline-block w-8 h-px bg-primary" />
-              Senior Software Engineer · AI-Assisted &amp; FinTech
+              Senior Software Engineer · Backend, Full-Stack &amp; AI-Assisted
             </p>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground">
@@ -653,18 +652,16 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
             </h1>
 
             <p className="mt-3 font-sans text-xl sm:text-2xl text-foreground/90 font-light leading-snug">
-              Building with{" "}
-              <span className="italic font-normal text-primary">
-                Claude Code, MCP &amp; Subagents
-              </span>{" "}
-              — grounded in <span className="text-accent">6+ years core banking rigor</span>.
+              Architecting mission-critical{" "}
+              <span className="italic font-normal text-primary">core banking</span>, FinTech,{" "}
+              <span className="text-accent">Enterprise ERP</span> &amp; AI-assisted engineering.
             </p>
 
             <p className="mt-5 max-w-2xl text-sm md:text-base text-muted-foreground leading-relaxed">
-              Senior software engineer with 6+ years building production banking and financial
-              systems in Java and Spring Boot, now working AI-first. I apply the discipline of core
-              banking work (tests, code review, least-privilege MCP access) to keep AI-generated
-              code correct, safe, and deterministic.
+              Six years building production backend and full-stack systems for core banking (Apache
+              Fineract), stock-exchange operations and Enterprise ERP — Java, Spring Boot,
+              PostgreSQL, Angular and React — now working AI-first with Claude Code, MCP and
+              subagents, with TDD and code review keeping AI-generated code correct.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -724,9 +721,9 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
             {/* metric strip matching resume badges */}
             <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-px bg-border rounded-xl overflow-hidden border border-border">
               {[
-                ["3", "banking platforms in prod"],
                 ["6+", "years in production"],
-                ["10", "Anthropic courses"],
+                ["5,000+", "peak payment users"],
+                ["3", "banking platforms in prod"],
                 ["2", "President's Awards"],
               ].map(([n, l]) => (
                 <div key={l} className="bg-card p-3 md:p-4">
@@ -761,24 +758,26 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
 
                   <TerminalLine prompt command="cat role.txt" />
                   <TerminalOutput>
-                    <span style={{ color: "var(--color-syntax-string)" }}>Senior Software</span>
-                    {" & "}
+                    <span style={{ color: "var(--color-syntax-string)" }}>
+                      Senior Software Engineer
+                    </span>
+                    {" · "}
                     <span style={{ color: "var(--color-syntax-function)" }}>
-                      AI-Assisted Engineer
+                      Backend &amp; AI-Assisted
                     </span>
                   </TerminalOutput>
 
                   <TerminalLine prompt command="ls skills/" />
                   <TerminalOutput className="flex flex-wrap gap-x-3">
-                    <span style={{ color: "var(--color-syntax-keyword)" }}>claude-code</span>
-                    <span style={{ color: "var(--color-syntax-keyword)" }}>mcp-servers</span>
-                    <span style={{ color: "var(--color-syntax-keyword)" }}>subagents</span>
-                    <span style={{ color: "var(--color-syntax-keyword)" }}>speckit-sdd</span>
                     <span style={{ color: "var(--color-syntax-keyword)" }}>java-21</span>
                     <span style={{ color: "var(--color-syntax-keyword)" }}>spring-boot-3</span>
-                    <span style={{ color: "var(--color-syntax-keyword)" }}>spring-batch</span>
+                    <span style={{ color: "var(--color-syntax-keyword)" }}>fineract</span>
+                    <span style={{ color: "var(--color-syntax-keyword)" }}>angular</span>
+                    <span style={{ color: "var(--color-syntax-keyword)" }}>react</span>
                     <span style={{ color: "var(--color-syntax-keyword)" }}>postgresql</span>
-                    <span style={{ color: "var(--color-syntax-keyword)" }}>oracle-19c</span>
+                    <span style={{ color: "var(--color-syntax-keyword)" }}>oracle</span>
+                    <span style={{ color: "var(--color-syntax-keyword)" }}>claude-code</span>
+                    <span style={{ color: "var(--color-syntax-keyword)" }}>mcp</span>
                   </TerminalOutput>
 
                   <TerminalLine prompt command="uptime" />
