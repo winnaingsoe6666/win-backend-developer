@@ -581,7 +581,9 @@ function Nav() {
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10 h-16 flex items-center justify-between safe-area-top">
         <a href="#top" className="flex items-center gap-3 group shrink-0 whitespace-nowrap">
-          <span className="font-mono-tight text-xs text-muted-foreground">[ wns ]</span>
+          <span className="font-mono-tight text-xs text-muted-foreground max-md:hidden">
+            [ wns ]
+          </span>
           <span className="font-display text-lg">Win Naing Soe</span>
         </a>
         <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm">
@@ -670,9 +672,12 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           <div className="lg:col-span-7">
-            <p className="font-mono-tight text-xs uppercase tracking-[0.25em] text-primary mb-3 flex items-center gap-3">
-              <span className="inline-block w-8 h-px bg-primary" />
-              Senior Software Engineer · Backend, Full-Stack &amp; AI-Assisted
+            <p className="font-mono-tight text-xs uppercase tracking-[0.25em] text-primary mb-3 flex items-center gap-3 max-md:block max-md:text-[11px] max-md:tracking-[0.18em] max-md:leading-relaxed">
+              <span className="inline-block w-8 h-px bg-primary max-md:hidden" />
+              Senior Software Engineer<span className="max-md:hidden"> · </span>
+              <span className="max-md:block max-md:text-muted-foreground">
+                Backend, Full-Stack &amp; AI-Assisted
+              </span>
             </p>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground">
@@ -692,10 +697,10 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
               Code, MCP, SpecKit, Agentic).
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3 max-md:grid max-md:grid-cols-6 max-md:gap-2.5">
               <a
                 href="#work"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 active:scale-[0.97] transition-all touch-manipulation"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 active:scale-[0.97] transition-all touch-manipulation max-md:col-span-3"
               >
                 View work
                 <span className="transition-transform group-hover:translate-x-1">→</span>
@@ -704,7 +709,7 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
               <button
                 type="button"
                 onClick={() => onOpenResume("ai")}
-                className="group inline-flex items-center justify-center gap-2 rounded-full border border-primary/50 bg-primary/10 px-4 py-2.5 text-sm font-medium text-primary hover:bg-primary hover:text-primary-foreground active:scale-[0.97] transition-all touch-manipulation cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2 rounded-full border border-primary/50 bg-primary/10 px-4 py-2.5 text-sm font-medium text-primary hover:bg-primary hover:text-primary-foreground active:scale-[0.97] transition-all touch-manipulation cursor-pointer max-md:col-span-3"
               >
                 <FileText className="size-4" />
                 <span>Resume</span>
@@ -712,7 +717,7 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
 
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium hover:border-primary/60 hover:text-primary active:scale-[0.97] transition-all touch-manipulation"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium hover:border-primary/60 hover:text-primary active:scale-[0.97] transition-all touch-manipulation max-md:col-span-2 max-md:px-2 max-md:gap-1.5 max-md:text-[13px] max-md:after:hidden"
               >
                 <Mail className="size-4" />
                 Contact
@@ -722,7 +727,7 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
                 href="https://github.com/winnaingsoe6666"
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium hover:border-primary/60 hover:text-primary active:scale-[0.97] transition-all touch-manipulation"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium hover:border-primary/60 hover:text-primary active:scale-[0.97] transition-all touch-manipulation max-md:col-span-2 max-md:px-2 max-md:gap-1.5 max-md:text-[13px] max-md:after:hidden"
               >
                 <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.73.083-.73 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z" />
@@ -734,7 +739,7 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
                 href="https://linkedin.com/in/win-naing-soe"
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium hover:border-primary/60 hover:text-primary active:scale-[0.97] transition-all touch-manipulation"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium hover:border-primary/60 hover:text-primary active:scale-[0.97] transition-all touch-manipulation max-md:col-span-2 max-md:px-2 max-md:gap-1.5 max-md:text-[13px] max-md:after:hidden"
               >
                 <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -1669,7 +1674,7 @@ function Contact({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") 
           together.
         </h2>
 
-        <div className="mt-10 grid lg:grid-cols-12 gap-10">
+        <div className="mt-10 grid lg:grid-cols-12 gap-10 max-md:grid-cols-[minmax(0,1fr)]">
           <div className="lg:col-span-7 space-y-4 text-muted-foreground leading-relaxed max-w-xl">
             <p>
               I'm open to <span className="text-foreground">senior backend / FinTech</span>,{" "}
@@ -1721,7 +1726,9 @@ function Contact({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") 
                       <div className="font-mono-tight text-[10px] uppercase tracking-widest text-muted-foreground">
                         {c.label}
                       </div>
-                      <div className="truncate text-foreground/90">{c.v}</div>
+                      <div className="truncate text-foreground/90 max-md:whitespace-normal max-md:[overflow-wrap:anywhere]">
+                        {c.v}
+                      </div>
                     </div>
                     <span className="text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all">
                       →
@@ -1744,7 +1751,7 @@ function Contact({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") 
                     href={c.href}
                     target={c.href?.startsWith("http") ? "_blank" : undefined}
                     rel="noreferrer noopener"
-                    className="flex items-center gap-4 px-5 py-4 hover:bg-background active:bg-muted active:scale-[0.98] transition-all group touch-manipulation"
+                    className="flex items-center gap-4 px-5 py-4 hover:bg-background active:bg-muted active:scale-[0.98] transition-all group touch-manipulation max-md:after:hidden"
                   >
                     {Content}
                   </a>
@@ -1769,7 +1776,7 @@ function Contact({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") 
 
 function Footer() {
   return (
-    <footer className="border-t border-border py-6">
+    <footer className="border-t border-border py-6 max-lg:pb-24">
       <div className="mx-auto max-w-7xl px-6 md:px-10 flex flex-col md:flex-row items-center justify-between gap-4 font-mono-tight text-xs text-muted-foreground">
         <div>
           © {new Date().getFullYear()} Win Naing Soe · Crafted in Bangkok with{" "}
