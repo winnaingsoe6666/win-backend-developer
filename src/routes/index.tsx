@@ -556,8 +556,8 @@ function Portfolio() {
 
 const NAV_LINKS: [string, string][] = [
   ["About", "about"],
-  ["FinTech Systems", "fintech-systems"],
-  ["AI Engineering", "ai-engineering"],
+  ["FinTech", "fintech-systems"],
+  ["AI", "ai-engineering"],
   ["Stack", "stack"],
   ["Career", "career"],
   ["Work", "work"],
@@ -580,27 +580,27 @@ function Nav() {
       }`}
     >
       <div className="mx-auto max-w-7xl px-6 md:px-10 h-16 flex items-center justify-between safe-area-top">
-        <a href="#top" className="flex items-center gap-3 group">
+        <a href="#top" className="flex items-center gap-3 group shrink-0 whitespace-nowrap">
           <span className="font-mono-tight text-xs text-muted-foreground">[ wns ]</span>
           <span className="font-display text-lg">Win Naing Soe</span>
         </a>
-        <nav className="hidden md:flex items-center gap-8 text-sm">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm">
           {NAV_LINKS.map(([label, id]) => (
             <a
               key={id}
               href={`#${id}`}
-              className="text-muted-foreground hover:text-foreground transition-colors relative group font-mono-tight text-xs uppercase tracking-widest"
+              className="whitespace-nowrap text-muted-foreground hover:text-foreground transition-colors relative group font-mono-tight text-xs uppercase tracking-wider"
             >
               <span className="text-primary mr-1.5">·</span>
               {label}
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 shrink-0">
           <ThemeToggle />
           <a
             href="#contact"
-            className="hidden lg:inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-mono-tight uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground transition-all"
+            className="hidden xl:inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-mono-tight uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground transition-all"
           >
             <span className="size-1.5 rounded-full bg-primary pulse-dot" />
             Available
@@ -659,9 +659,9 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
 
             <p className="mt-5 max-w-2xl text-sm md:text-base text-muted-foreground leading-relaxed">
               Six years building production backend and full-stack systems for core banking (Apache
-              Fineract), stock-exchange operations and Enterprise ERP — Java, Spring Boot,
-              PostgreSQL, Angular and React — now working AI-first with Claude Code, MCP and
-              subagents, with TDD and code review keeping AI-generated code correct.
+              Fineract), stock-exchange operations and Enterprise ERP. Built on Java, Spring Boot,
+              PostgreSQL, Angular and React — accelerated with modern AI-agent orchestration (Claude
+              Code, MCP, SpecKit, Agentic).
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -1796,7 +1796,7 @@ function BottomTabBar() {
   }, []);
 
   return (
-    <nav className="bottom-tab-bar md:hidden" aria-label="Section navigation">
+    <nav className="bottom-tab-bar lg:hidden" aria-label="Section navigation">
       <div className="flex items-center justify-around px-2">
         {TAB_ITEMS.map(({ id, label, icon: Icon }) => (
           <a
