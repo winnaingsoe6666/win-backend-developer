@@ -518,7 +518,7 @@ function Portfolio() {
       />
 
       <AuroraBg />
-      <Nav onOpenResume={openResume} />
+      <Nav />
       <main id="main-content">
         <Hero onOpenResume={openResume} />
         <StatementBanner />
@@ -565,7 +565,7 @@ const NAV_LINKS: [string, string][] = [
   ["Awards", "awards"],
 ];
 
-function Nav({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => void }) {
+function Nav() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -598,17 +598,6 @@ function Nav({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => v
           ))}
         </nav>
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => onOpenResume("ai")}
-            className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-mono-tight uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground transition-all cursor-pointer"
-            aria-label="Open Resumes"
-          >
-            <FileText className="size-3.5" />
-            <span>
-              CV <span className="hidden sm:inline">/ Resume</span>
-            </span>
-          </button>
           <ThemeToggle />
           <a
             href="#contact"
@@ -737,7 +726,7 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
               {[
                 ["3", "banking platforms in prod"],
                 ["6+", "years in production"],
-                ["9", "Anthropic courses"],
+                ["10", "Anthropic courses"],
                 ["2", "President's Awards"],
               ].map(([n, l]) => (
                 <div key={l} className="bg-card p-3 md:p-4">

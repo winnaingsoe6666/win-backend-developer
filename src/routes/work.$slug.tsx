@@ -107,7 +107,9 @@ export const Route = createFileRoute("/work/$slug")({
     <div className="min-h-screen flex items-center justify-center bg-background text-foreground p-10">
       <div className="text-center max-w-md">
         <h1 className="font-display text-3xl mb-3">Something broke loading this project.</h1>
-        <p className="text-sm text-muted-foreground mb-6">{error.message}</p>
+        <p className="text-sm text-muted-foreground mb-6">
+          {error instanceof Error ? error.message : String(error)}
+        </p>
         <button
           onClick={() => reset()}
           className="rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground"

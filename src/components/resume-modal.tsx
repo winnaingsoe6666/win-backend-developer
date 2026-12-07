@@ -24,58 +24,31 @@ export interface ResumeOption {
 
 const RESUMES: ResumeOption[] = [
   {
-    id: "ai",
-    title: "AI-Assisted Systems Engineer",
-    badge: "AI-First & Agentic",
-    badgeColor: "border-primary/40 bg-primary/10 text-primary",
-    icon: Bot,
-    filename: "WinNaingSoe_AI_Assisted_Engineer_Resume.pdf",
-    size: "106 KB",
-    headline: "Claude Code · MCP Servers · Subagents · Spec-Driven Dev",
-    summary:
-      "For teams seeking senior engineers who build AI-first with autonomous coding agents, custom Model Context Protocol (MCP) servers, and spec-driven workflows while enforcing strict core banking safety.",
-    highlights: [
-      "Applies 6+ years banking rigor (least-privilege, automated tests) to keep AI code correct & safe",
-      "9 Anthropic Academy course certificates & Vibe Code Tours Cohort 1",
-      "Custom read-only PostgreSQL MCP servers & role-segregated subagents (ShareShelf, Evolvia)",
-      "SpecKit workflow (specify → plan → tasks) preventing context drift and hallucinations",
-    ],
-    primaryStack: [
-      "Claude Code CLI",
-      "MCP Servers",
-      "Subagents",
-      "SpecKit (SDD)",
-      "Java / Kotlin",
-      "Spring Boot 3",
-      "Next.js 15",
-      "PostgreSQL",
-    ],
-  },
-  {
     id: "backend",
-    title: "Senior Backend & FinTech Engineer",
-    badge: "Banking & Enterprise",
-    badgeColor: "border-accent/40 bg-accent/10 text-accent",
+    title: "Senior Software Engineer",
+    badge: "Backend · Full-Stack · AI-Assisted",
+    badgeColor: "border-primary/40 bg-primary/10 text-primary",
     icon: Landmark,
-    filename: "WinNaingSoe_SoftwareEngineer_Resume.pdf",
-    size: "300 KB",
-    headline: "Java · Spring Boot 3 · Spring Batch · PostgreSQL / Oracle · Apache Fineract",
+    filename: "WinNaingSoe_Resume.pdf",
+    size: "103 KB",
+    headline:
+      "Java · Spring Boot · Apache Fineract · Angular / React · PostgreSQL / Oracle · Claude Code",
     summary:
-      "For teams building mission-critical core banking, transactional ledgers, high-concurrency payment gateways, and zero-downtime distributed microservices.",
+      "One resume for backend, full-stack, core banking (Fineract) and AI-assisted engineering roles — 6+ years of production experience.",
     highlights: [
-      "Delivered Apache Fineract banking platforms to production for 3 Myanmar microfinance institutions",
-      "Spring Batch processing: daily interest accrual, NPL compounding, loan loss provisioning",
-      "Zero-downtime blue-green deployments via Nginx atomic symlinks & Actuator health rollback",
-      "5 years at Daiwa Institute of Research Group for Japanese capital markets; 2 President's Awards",
+      "Delivered Apache Fineract / Mifos platforms to production for 3 Myanmar microfinance institutions",
+      "Zero-downtime blue-green deployments, Spring Batch financial processing, 5,000+ concurrent users",
+      "5 years at Daiwa Institute of Research Group for Japanese clients; 2 President's Awards",
+      "AI-first with Claude Code, MCP & subagents — 10 Anthropic courses + DataCamp AI Engineer cert",
     ],
     primaryStack: [
       "Java (8/11/17/21)",
       "Spring Boot 3",
-      "Spring Batch",
-      "PostgreSQL / Oracle",
       "Apache Fineract",
-      "Docker & Nginx",
-      "2C2P Payments",
+      "Angular / React",
+      "PostgreSQL / Oracle",
+      "Docker & AWS",
+      "Claude Code & MCP",
     ],
   },
 ];
@@ -95,24 +68,25 @@ export function ResumeModal({ open, onOpenChange, defaultVersion = "ai" }: Resum
         {/* Header */}
         <div className="p-6 md:p-8 pb-4 border-b border-border bg-card/30">
           <div className="flex items-center gap-2 font-mono-tight text-[11px] uppercase tracking-widest text-primary mb-2">
-            <span>/ 2026 Resumes</span>
-            <span className="text-border">·</span>
-            <span>Two Specialized Tracks</span>
+            <span>/ 2026 Resume</span>
           </div>
           <DialogTitle className="font-display text-2xl md:text-3xl text-foreground">
-            Curated Resumes for Hiring Teams
+            Resume for Hiring Teams
           </DialogTitle>
           <DialogDescription className="mt-2 text-sm text-muted-foreground leading-relaxed">
-            I maintain two tailored resumes depending on whether your team is searching for an{" "}
-            <span className="text-foreground font-medium">AI-Assisted Systems Engineer</span> or a{" "}
+            One up-to-date resume covering{" "}
             <span className="text-foreground font-medium">
-              Senior Backend &amp; FinTech Engineer
-            </span>
-            . Both reflect 6+ years of production experience.
+              backend, full-stack, core banking (Fineract) and AI-assisted engineering
+            </span>{" "}
+            roles.
           </DialogDescription>
 
           {/* Quick Tab Switcher for mobile / compact screens */}
-          <div className="mt-5 flex p-1 rounded-xl bg-muted/60 border border-border/60 max-w-md">
+          <div
+            className={`mt-5 p-1 rounded-xl bg-muted/60 border border-border/60 max-w-md ${
+              RESUMES.length > 1 ? "flex" : "hidden"
+            }`}
+          >
             {RESUMES.map((r) => {
               const Icon = r.icon;
               const isActive = selectedTab === r.id;
@@ -136,10 +110,12 @@ export function ResumeModal({ open, onOpenChange, defaultVersion = "ai" }: Resum
 
         {/* Scrollable Body */}
         <div className="p-6 md:p-8 overflow-y-auto space-y-6">
-          <div className="grid md:grid-cols-2 gap-6">
+          <div
+            className={`grid gap-6 ${RESUMES.length > 1 ? "md:grid-cols-2" : "max-w-xl mx-auto w-full"}`}
+          >
             {RESUMES.map((r) => {
               const Icon = r.icon;
-              const isHighlighted = selectedTab === r.id;
+              const isHighlighted = RESUMES.length === 1 || selectedTab === r.id;
               return (
                 <div
                   key={r.id}
