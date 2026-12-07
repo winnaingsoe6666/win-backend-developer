@@ -1,6 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useState } from "react";
 import { getProjectBySlug, PROJECT_DETAILS, type ProjectDetail } from "@/lib/projects-data";
 import { absUrl } from "@/lib/site";
+import { ResumeModal } from "@/components/resume-modal";
+import { FileText } from "lucide-react";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
@@ -120,6 +123,20 @@ export const Route = createFileRoute("/work/$slug")({
 function ProjectPage() {
   const { project: p } = Route.useLoaderData() as { project: ProjectDetail };
   const others = PROJECT_DETAILS.filter((x) => x.slug !== p.slug);
+  const [resumeOpen, setResumeOpen] = useState(false);
+
+  const isAiProject =
+    p.tags.some(
+      (t) =>
+        t.toLowerCase().includes("mcp") ||
+        t.toLowerCase().includes("ai") ||
+        t.toLowerCase().includes("agent") ||
+        t.toLowerCase().includes("sdd"),
+    ) ||
+    p.slug === "evolvia" ||
+    p.slug === "crossmart" ||
+    p.slug === "shareshelf";
+  const defaultVersion: "ai" | "backend" = isAiProject ? "ai" : "backend";
 
   return (
     <div className="min-h-screen bg-background text-foreground antialiased">
@@ -130,13 +147,23 @@ function ProjectPage() {
             <span className="font-mono-tight text-xs text-muted-foreground">[ wns ]</span>
             <span className="font-display text-lg">Win Naing Soe</span>
           </Link>
-          <Link
-            to="/"
-            hash="work"
-            className="font-mono-tight text-xs uppercase tracking-widest text-muted-foreground hover:text-primary"
-          >
-            ← All work
-          </Link>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setResumeOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-mono-tight uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground transition-all cursor-pointer"
+            >
+              <FileText className="size-3.5" />
+              <span>Resume</span>
+            </button>
+            <Link
+              to="/"
+              hash="work"
+              className="font-mono-tight text-xs uppercase tracking-widest text-muted-foreground hover:text-primary"
+            >
+              ← All work
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -313,15 +340,25 @@ function ProjectPage() {
                 Open to work
               </div>
               <p className="text-sm text-foreground/90 mb-4">
-                Hiring for a similar engagement? Let's talk.
+                Hiring for a similar engagement? Let's talk or review my tailored resumes.
               </p>
-              <Link
-                to="/"
-                hash="contact"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs text-primary-foreground font-mono-tight uppercase tracking-wider"
-              >
-                Get in touch →
-              </Link>
+              <div className="flex flex-col gap-2">
+                <Link
+                  to="/"
+                  hash="contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-xs text-primary-foreground font-mono-tight uppercase tracking-wider"
+                >
+                  Get in touch →
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setResumeOpen(true)}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-primary/50 bg-background px-4 py-2 text-xs text-primary font-mono-tight uppercase tracking-wider hover:bg-primary/10 transition-colors cursor-pointer"
+                >
+                  <FileText className="size-3.5" />
+                  View Curated CV
+                </button>
+              </div>
             </div>
           </aside>
         </div>
@@ -371,6 +408,9 @@ function ProjectPage() {
           </Link>
         </div>
       </footer>
+
+      {/* Dual Track Resume Modal */}
+      <ResumeModal open={resumeOpen} onOpenChange={setResumeOpen} defaultVersion={defaultVersion} />
     </div>
   );
 }

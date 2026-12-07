@@ -5,7 +5,17 @@ import { PROJECT_DETAILS } from "@/lib/projects-data";
 import { absUrl } from "@/lib/site";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AuroraBg } from "@/components/aurora-bg";
-import { User, Code2, Briefcase, FolderOpen, Mail } from "lucide-react";
+import { ResumeModal } from "@/components/resume-modal";
+import {
+  User,
+  Code2,
+  Briefcase,
+  FolderOpen,
+  Mail,
+  FileText,
+  Download,
+  Sparkles,
+} from "lucide-react";
 
 const PROJECT_SLUG_MAP: Record<string, string> = {
   "Mifos Fineract — Core Banking": "mifos-fineract",
@@ -45,9 +55,9 @@ function slugForProject(name: string): string | undefined {
 }
 
 const PAGE_TITLE =
-  "Win Naing Soe — Senior Backend & FinTech Engineer · Microservices & AI-Augmented Systems";
+  "Win Naing Soe — Senior Software Engineer · AI-Assisted Engineering & Core Banking";
 const PAGE_DESCRIPTION =
-  "Senior Backend & FinTech Engineer with 6+ years building mission-critical core banking, high-throughput microservices, and AI-accelerated delivery systems. Java · Spring Boot · PostgreSQL · Oracle · GCP · Claude Code · MCP · SpecKit · Next.js.";
+  "Senior Software Engineer with 6+ years building mission-critical core banking, stock-exchange operations, and AI-accelerated delivery systems. Claude Code · MCP · Subagents · SpecKit · Java · Spring Boot · PostgreSQL · Oracle.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -223,64 +233,83 @@ const STACK = [
 
 const TIMELINE = [
   {
-    role: "Full-Stack / Backend Engineer",
-    company: "Confidential Client · NDA",
+    role: "Full-Stack Engineer",
+    company: "Enterprise Software Company, Bangkok",
     period: "Jul 2026 — Present",
     domain: "Enterprise ERP & Warehouse Management System",
     impact:
-      "Developing enterprise ERP modules (MFG, BOM, Inventory, WMS, Procurement, Order Management) and modernizing legacy Java EE into a Spring Boot REST architecture.",
-    stack: ["Spring Boot", "React", "Oracle PL/SQL", "Java EE"],
-    achievement: "Modernized legacy Java EE (JSP/Servlet) into Spring Boot REST APIs.",
-  },
-  {
-    role: "Senior Full-Stack Software Engineer",
-    company: "MSIS Company",
-    period: "Feb 2025 — Jun 2026",
-    domain: "Mifos Fineract — Core Banking Platform",
-    impact:
-      "Architected and shipped scalable banking microservices on an open-source financial platform serving enterprise operations.",
-    stack: ["Java", "Spring Boot", "Angular", "Docker", "Gradle", "AWS"],
-    achievement: "Launched 3 new microservices banking projects to production.",
+      "Developing enterprise ERP modules covering Manufacturing (MFG), Bill of Materials (BOM), Inventory, Warehouse Management (WMS), Procurement, and Order Management. Modernizing legacy Java EE (JSP/Servlet) into Spring Boot REST APIs with React frontends on Oracle PL/SQL.",
+    stack: ["Java", "Spring Boot", "React", "Oracle PL/SQL", "Java EE", "Apache Tomcat"],
+    achievement: "Modernized legacy Java EE modules into modern Spring Boot REST APIs.",
   },
   {
     role: "Senior Software Engineer",
-    company: "DIR-ACE Technology",
-    period: "Apr 2023 — Jan 2025",
+    company: "Myanmar Software Integrated Solutions (MSIS)",
+    period: "Feb 2025 — Jun 2026 · Remote",
+    domain: "Mifos Fineract — Core Banking Platforms",
+    impact:
+      "Delivered Mifos/Fineract banking platforms to production for 3 Myanmar microfinance institutions as senior full-stack engineer. Built custom loan, savings, accounting, and MIS reporting on secured Spring Boot REST APIs, plus Spring Batch jobs for interest accrual, NPL compounding, and loan loss provisioning.",
+    stack: [
+      "Java 17",
+      "Spring Boot",
+      "Spring Batch",
+      "Docker",
+      "GitLab CI/CD",
+      "Nginx",
+      "Tomcat 10",
+      "Angular",
+      "AWS Lightsail",
+    ],
+    achievement:
+      "Zero-downtime blue-green deployment via Nginx atomic symlinks and automatic rollback.",
+  },
+  {
+    role: "Senior Software Engineer",
+    company: "DIR-ACE Technology (DAT) — Daiwa Institute of Research Group",
+    period: "Apr 2023 — Jan 2025 · Yangon",
     domain: "Stock Exchange Operations · Offshore (Japan)",
     impact:
-      "Led full SDLC for Japanese enterprise clients. Mentored a team of 11 — including 4 junior engineers — through code reviews and standards.",
-    stack: ["Java", "Spring Boot", "SQL", "Angular", "Linux", "Excel VBA"],
+      "Led offshore stock-exchange system projects for Japanese clients across the full SDLC (requirements definition, basic/detailed design). Built batch calculation engines and tuned SQL stored procedures for nightly trade reconciliation and settlement reporting. Mentored 11 engineers (including 4 juniors).",
+    stack: [
+      "Java",
+      "Spring Boot",
+      "JUnit",
+      "PostgreSQL",
+      "Stored Procedures",
+      "Angular",
+      "Linux",
+      "Excel VBA",
+    ],
     achievement: "🏆 President's Award · Productivity & Quality Assurance (2024).",
   },
   {
-    role: "Software Engineer",
-    company: "DIR-ACE Technology",
-    period: "Apr 2022 — Mar 2023",
+    role: "Senior Programmer",
+    company: "DIR-ACE Technology (DAT) — Daiwa Institute of Research Group",
+    period: "Apr 2022 — Apr 2023",
     domain: "Financial Margin Reporting (SIMM)",
     impact:
-      "Optimized complex financial calculations and shipped interactive KPI dashboards. Refactored legacy Oracle SQL for maintainability.",
-    stack: ["Java", "Spring Boot", "Angular", "PostgreSQL", "JBoss"],
-    achievement: "Enhanced system stability and core application performance.",
+      "Re-engineered and optimized complex PostgreSQL stored procedures for SIMM (Standard Initial Margin Model) calculations, reducing query execution time and improving maintainability. Designed an interactive KPI dashboard using Angular.",
+    stack: ["Java 7 & 8", "Spring Boot", "Angular", "PostgreSQL", "Stored Procedures", "JBoss"],
+    achievement:
+      "Accelerated critical SIMM risk reporting & resolved JBoss configuration bottlenecks.",
   },
   {
-    role: "Full Stack Developer",
-    company: "DIR-ACE Technology · MAJA",
-    period: "Nov 2020 — Mar 2022",
-    domain: "JLPT National Registration System",
+    role: "Programmer",
+    company: "DIR-ACE Technology (DAT) — Daiwa Institute of Research Group",
+    period: "Mar 2020 — Mar 2022 (joined as intern Nov 2019)",
+    domain: "JLPT National Registration System & Stock Price Derivatives",
     impact:
-      "Engineered high-traffic backend supporting 5,000+ concurrent payment users with zero downtime. Integrated 2C2P payment gateway.",
-    stack: ["Java 11", "Spring Boot", "PostgreSQL", "jQuery", "Cypress"],
+      "Built a Selenium automated test suite for stock price derivative calculations, a Java Swing UI for pre-trade calculations, and refactored legacy Oracle SQL. From Nov 2020 (through May 2023), engineered the JLPT registration portal backend (jlpt-maja.org.mm) handling 5,000+ concurrent users with zero downtime, with 2C2P payment integration and row-level seat locking.",
+    stack: [
+      "Java 11",
+      "Spring Boot",
+      "PostgreSQL",
+      "2C2P Gateway",
+      "Cypress",
+      "Selenium",
+      "Rocky Linux",
+    ],
     achievement: "🏆 President's Award · Best System Development (2021).",
-  },
-  {
-    role: "Junior Programmer",
-    company: "DIR-ACE Technology",
-    period: "Mar 2020 — Oct 2020",
-    domain: "Stock Price Derivative Calculation",
-    impact:
-      "Streamlined daily trade processing with automated testing (Selenium), shell automation, and legacy refactoring.",
-    stack: ["Java 8", "Java Swing", "Spring Boot", "SQL", "Shell"],
-    achievement: "Improved legacy database performance & maintainability.",
   },
 ];
 
@@ -288,11 +317,11 @@ const PROJECTS = [
   {
     name: "Mifos Fineract — Core Banking",
     slug: "mifos-fineract",
-    tags: ["FinTech", "Core Banking", "Open Source"],
-    role: "Senior Full-Stack Engineer",
+    tags: ["FinTech", "Core Banking", "Spring Batch", "Blue-Green"],
+    role: "Senior Software Engineer",
     impact:
-      "Built and enhanced scalable banking microservices on an open-source financial platform.",
-    stack: ["Java", "Spring Boot", "Docker", "Angular", "PostgreSQL"],
+      "Delivered Mifos/Fineract banking platforms to production for 3 Myanmar microfinance institutions, with zero-downtime blue-green deployments, Spring Batch financial jobs, and one-command rollback.",
+    stack: ["Java 17", "Spring Boot", "Spring Batch", "Docker", "Nginx", "Angular", "MySQL"],
     featured: true,
   },
   {
@@ -311,8 +340,8 @@ const PROJECTS = [
     tags: ["Enterprise", "FinTech", "Offshore"],
     role: "Senior Software Engineer",
     impact:
-      "Enterprise platform managing stock exchange operations, resource allocation, and delivery tracking for Japanese clients.",
-    stack: ["Java", "Spring Boot", "SQL", "Linux", "Angular"],
+      "Led full SDLC for Japanese capital markets client. Built batch reconciliation engines, tuned stored procedures, and mentored 11 engineers (President's Award 2024).",
+    stack: ["Java", "Spring Boot", "SQL", "Linux", "Angular", "Excel VBA"],
     featured: true,
   },
   {
@@ -321,8 +350,8 @@ const PROJECTS = [
     tags: ["High Scale", "Enterprise", "Payments"],
     role: "Full Stack Developer",
     impact:
-      "National-scale examination registration supporting online applications, payments, and scheduling with 5,000+ peak concurrent payment users.",
-    stack: ["Java 11", "Spring Boot", "PostgreSQL", "jQuery", "2C2P"],
+      "National-scale examination registration supporting online applications and 2C2P payments with 5,000+ peak concurrent users and row-level seat locking (President's Award 2021).",
+    stack: ["Java 11", "Spring Boot", "PostgreSQL", "2C2P", "Cypress", "Rocky Linux"],
     featured: true,
   },
   {
@@ -331,7 +360,7 @@ const PROJECTS = [
     tags: ["AI Agents", "MCP", "Architecture"],
     role: "AI Systems Architect",
     impact:
-      "Personal Life OS with autonomous multi-agent orchestration, Claude Code CLI, and custom Model Context Protocol (MCP) integrations.",
+      "Personal AI Operating System with Claude Code operating manuals (AGENTS.md, CLAUDE.md), role-segregated subagents, MCP schema tools, and token budgeting.",
     stack: ["Claude Code", "MCP", "Subagents", "Superpowers", "TypeScript", "Docker"],
     featured: true,
   },
@@ -341,18 +370,24 @@ const PROJECTS = [
     tags: ["E-Commerce", "SDD", "Next.js 15"],
     role: "Full-Stack Engineer & Team Co-Lead",
     impact:
-      "Cross-border marketplace platform built with Spec-Driven Development (SDD) & SpecKit, Next.js 15, NestJS, and Supabase.",
+      "Cross-border marketplace platform built with Spec-Driven Development (SDD) & SpecKit (specify → plan → tasks), Next.js 15, NestJS, and Supabase RLS.",
     stack: ["Next.js 15", "NestJS", "Supabase", "Prisma", "BullMQ", "SpecKit"],
     featured: true,
   },
   {
     name: "ShareShelf — Community Resource Library",
     slug: "shareshelf",
-    tags: ["MCP", "Spring Boot", "Full Stack"],
+    tags: ["Kotlin", "Spring Boot 3.4", "Next.js 15", "MCP"],
     role: "Full-Stack Developer",
     impact:
-      "Community tool library utilizing a PostgreSQL MCP server and specialized Claude Subagents for safe schema maintenance and query analysis.",
-    stack: ["Java 21", "Spring Boot", "PostgreSQL", "PostgreSQL MCP", "Subagents"],
+      "Community borrowing platform with Kotlin / Spring Boot 3.4, Next.js 15, read-only PostgreSQL MCP server, and custom Claude Skills (db-assistant, qa-bot) for safe schema reviews.",
+    stack: [
+      "Kotlin",
+      "Spring Boot 3.4",
+      "Next.js 15",
+      "PostgreSQL MCP",
+      "Claude Skills & Subagents",
+    ],
     featured: true,
   },
   {
@@ -381,10 +416,22 @@ const PROJECTS = [
 
 const RECOGNITION = [
   {
-    title: "Anthropic Academy / Skilljar (7 Courses Completed)",
-    org: "Anthropic Academy / Skilljar",
+    title: "Anthropic Academy — 10 Course Certificates",
+    org: "Anthropic Academy",
     date: "2026",
-    note: "Completed courses: Claude Code 101, Claude Code in Action, Model Context Protocol (MCP) Intro, Subagents Intro, Agent Skills Intro, Claude Platform 101, and Claude 101.",
+    note: "Completed 10 courses: Building with the Claude API, MCP: Advanced Topics, Introduction to MCP, Claude Code in Action, Claude Code 101, Agent Skills, Subagents, Introduction to Evals, Claude Platform 101, and Claude 101.",
+  },
+  {
+    title: "DataCamp — AI Engineer for Developers Associate",
+    org: "DataCamp",
+    date: "11 / 2026",
+    note: "Certified 8 Nov 2026, valid until 7 Nov 2028. Credential ID AIEDA0011309436287.",
+  },
+  {
+    title: "Vibe Code Tours — Cohort 1",
+    org: "Vibe Code Tours (vibecode.tours/cohort/1)",
+    date: "2026 · In Progress",
+    note: "8-chapter AI-paired coding program: Claude Code, CLAUDE.md, MCP (Context7, claude-mem, custom servers), Skills, subagents, hooks, spec-driven development (SpecKit) and AI-assisted security review.",
   },
   {
     title: "ITPEC — Fundamental Information Technology Engineer (FE)",
@@ -396,13 +443,13 @@ const RECOGNITION = [
     title: "President's Award for Productivity & Quality Assurance",
     org: "DIR-ACE Technology (Daiwa Institute of Research Group)",
     date: "2024",
-    note: "Recognized for leading offshore delivery with zero critical defects and exemplary engineering standards.",
+    note: "Recognized for leading offshore capital markets delivery with zero critical defects, code review leadership, and unit testing practices.",
   },
   {
     title: "President's Award for Best System Development",
-    org: "DIR-ACE Technology",
+    org: "DIR-ACE Technology (Daiwa Institute of Research Group)",
     date: "09 / 2021",
-    note: "For outstanding contribution to the JLPT National Registration System project handling 5,000+ peak concurrent payment users.",
+    note: "For outstanding contribution to the JLPT National Registration System handling 5,000+ peak concurrent users with 2C2P payment reconciliation and row-level locking.",
   },
   {
     title: "Quality Assurance Award",
@@ -430,6 +477,13 @@ const FACTS = [
 function Portfolio() {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [resumeModalOpen, setResumeModalOpen] = useState(false);
+  const [resumeDefaultVersion, setResumeDefaultVersion] = useState<"ai" | "backend">("ai");
+
+  const openResume = (version: "ai" | "backend" = "ai") => {
+    setResumeDefaultVersion(version);
+    setResumeModalOpen(true);
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -465,9 +519,9 @@ function Portfolio() {
       />
 
       <AuroraBg />
-      <Nav />
+      <Nav onOpenResume={openResume} />
       <main id="main-content">
-        <Hero />
+        <Hero onOpenResume={openResume} />
         <StatementBanner />
         <About />
         <FinTechSystems />
@@ -476,7 +530,7 @@ function Portfolio() {
         <Timeline />
         <Projects />
         <Recognition />
-        <Contact />
+        <Contact onOpenResume={openResume} />
       </main>
       <Footer />
       <BottomTabBar />
@@ -489,6 +543,13 @@ function Portfolio() {
       >
         ↑
       </button>
+
+      {/* Dual Track Resume Modal */}
+      <ResumeModal
+        open={resumeModalOpen}
+        onOpenChange={setResumeModalOpen}
+        defaultVersion={resumeDefaultVersion}
+      />
     </div>
   );
 }
@@ -505,7 +566,7 @@ const NAV_LINKS: [string, string][] = [
   ["Awards", "awards"],
 ];
 
-function Nav() {
+function Nav({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => void }) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -537,11 +598,22 @@ function Nav() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => onOpenResume("ai")}
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-mono-tight uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground transition-all cursor-pointer"
+            aria-label="Open Resumes"
+          >
+            <FileText className="size-3.5" />
+            <span>
+              CV <span className="hidden sm:inline">/ Resume</span>
+            </span>
+          </button>
           <ThemeToggle />
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-mono-tight uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground transition-all"
+            className="hidden lg:inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-mono-tight uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground transition-all"
           >
             <span className="size-1.5 rounded-full bg-primary pulse-dot" />
             Available
@@ -554,7 +626,7 @@ function Nav() {
 
 /* ----------------------------- HERO ----------------------------- */
 
-function Hero() {
+function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => void }) {
   return (
     <section
       id="top"
@@ -576,16 +648,16 @@ function Hero() {
         {/* meta row */}
         <div className="flex items-center gap-4 mb-6 font-mono-tight text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
           <span className="text-primary">◆</span>
-          <span>Portfolio · v2026.06</span>
+          <span>Portfolio · v2026</span>
           <span className="hidden md:block flex-1 hairline" />
-          <span className="hidden md:inline">Bangkok · 13.7°N</span>
+          <span className="hidden md:inline">Bangkok · Open to Remote</span>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           <div className="lg:col-span-7">
             <p className="font-mono-tight text-xs uppercase tracking-[0.25em] text-primary mb-3 flex items-center gap-3">
               <span className="inline-block w-8 h-px bg-primary" />
-              Senior Backend &amp; FinTech Engineer
+              Senior Software Engineer · AI-Assisted &amp; FinTech
             </p>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground">
@@ -593,16 +665,18 @@ function Hero() {
             </h1>
 
             <p className="mt-3 font-sans text-xl sm:text-2xl text-foreground/90 font-light leading-snug">
-              Architecting mission-critical{" "}
-              <span className="italic font-normal text-primary">core banking</span>, FinTech,{" "}
-              <span className="text-accent">Enterprise ERP</span> &amp; AI-assisted engineering.
+              Building with{" "}
+              <span className="italic font-normal text-primary">
+                Claude Code, MCP &amp; Subagents
+              </span>{" "}
+              — grounded in <span className="text-accent">6+ years core banking rigor</span>.
             </p>
 
             <p className="mt-5 max-w-2xl text-sm md:text-base text-muted-foreground leading-relaxed">
-              Six years architecting secure, scalable backend systems for core banking,
-              microfinance, stock-exchange operations, and Enterprise ERP. Built on Java, Spring
-              Boot, PostgreSQL, and distributed microservices — accelerated with modern AI-agent
-              orchestration (Claude Code, MCP, SpecKit, Agentic).
+              Senior software engineer with 6+ years building production banking and financial
+              systems in Java and Spring Boot, now working AI-first. I apply the discipline of core
+              banking work (tests, code review, least-privilege MCP access) to keep AI-generated
+              code correct, safe, and deterministic.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -613,24 +687,27 @@ function Hero() {
                 See selected work
                 <span className="transition-transform group-hover:translate-x-1">→</span>
               </a>
+
+              <button
+                type="button"
+                onClick={() => onOpenResume("ai")}
+                className="group inline-flex items-center justify-center gap-2 rounded-full border border-primary/50 bg-primary/10 px-4 py-2.5 text-sm font-medium text-primary hover:bg-primary hover:text-primary-foreground active:scale-[0.97] transition-all touch-manipulation cursor-pointer"
+              >
+                <FileText className="size-4" />
+                <span>Resume / CV</span>
+                <span className="text-[10px] font-mono-tight uppercase px-1.5 py-0.5 rounded-full bg-primary/20 text-primary group-hover:bg-primary-foreground/20 group-hover:text-primary-foreground">
+                  2 Tracks
+                </span>
+              </button>
+
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/50 bg-primary/5 px-4 py-2.5 text-sm font-medium text-primary hover:bg-primary/10 active:scale-[0.97] transition-all touch-manipulation"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium hover:border-primary/60 hover:text-primary active:scale-[0.97] transition-all touch-manipulation"
               >
-                <svg
-                  className="size-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
+                <Mail className="size-4" />
                 Get in touch
               </a>
+
               <a
                 href="https://github.com/winnaingsoe6666"
                 target="_blank"
@@ -642,6 +719,7 @@ function Hero() {
                 </svg>
                 GitHub
               </a>
+
               <a
                 href="https://linkedin.com/in/win-naing-soe"
                 target="_blank"
@@ -655,12 +733,12 @@ function Hero() {
               </a>
             </div>
 
-            {/* metric strip */}
+            {/* metric strip matching resume badges */}
             <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-px bg-border rounded-xl overflow-hidden border border-border">
               {[
-                ["6+", "years shipping"],
-                ["5,000+", "peak payment users"],
-                ["11", "engineers mentored"],
+                ["3", "banking platforms in prod"],
+                ["6+", "years in production"],
+                ["9", "Anthropic courses"],
                 ["2", "President's Awards"],
               ].map(([n, l]) => (
                 <div key={l} className="bg-card p-3 md:p-4">
@@ -695,28 +773,30 @@ function Hero() {
 
                   <TerminalLine prompt command="cat role.txt" />
                   <TerminalOutput>
-                    <span style={{ color: "var(--color-syntax-string)" }}>Senior Backend</span>
+                    <span style={{ color: "var(--color-syntax-string)" }}>Senior Software</span>
                     {" & "}
-                    <span style={{ color: "var(--color-syntax-function)" }}>FinTech Engineer</span>
+                    <span style={{ color: "var(--color-syntax-function)" }}>
+                      AI-Assisted Engineer
+                    </span>
                   </TerminalOutput>
 
                   <TerminalLine prompt command="ls skills/" />
                   <TerminalOutput className="flex flex-wrap gap-x-3">
+                    <span style={{ color: "var(--color-syntax-keyword)" }}>claude-code</span>
+                    <span style={{ color: "var(--color-syntax-keyword)" }}>mcp-servers</span>
+                    <span style={{ color: "var(--color-syntax-keyword)" }}>subagents</span>
+                    <span style={{ color: "var(--color-syntax-keyword)" }}>speckit-sdd</span>
                     <span style={{ color: "var(--color-syntax-keyword)" }}>java-21</span>
                     <span style={{ color: "var(--color-syntax-keyword)" }}>spring-boot-3</span>
-                    <span style={{ color: "var(--color-syntax-keyword)" }}>microservices</span>
+                    <span style={{ color: "var(--color-syntax-keyword)" }}>spring-batch</span>
                     <span style={{ color: "var(--color-syntax-keyword)" }}>postgresql</span>
                     <span style={{ color: "var(--color-syntax-keyword)" }}>oracle-19c</span>
-                    <span style={{ color: "var(--color-syntax-keyword)" }}>GCP</span>
-                    <span style={{ color: "var(--color-syntax-keyword)" }}>claude-code</span>
-                    <span style={{ color: "var(--color-syntax-keyword)" }}>mcp</span>
-                    <span style={{ color: "var(--color-syntax-keyword)" }}>speckit-sdd</span>
                   </TerminalOutput>
 
                   <TerminalLine prompt command="uptime" />
                   <TerminalOutput>
                     <span style={{ color: "var(--color-syntax-number)" }}>6+</span> years in
-                    production
+                    production systems
                   </TerminalOutput>
 
                   <TerminalLine prompt command="" cursor />
@@ -816,20 +896,22 @@ function About() {
             <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed max-w-2xl">
               <p>
                 Over the last 6+ years, I've engineered backend platforms across open-source core
-                banking (<span className="text-primary font-medium">Mifos Fineract</span>), stock
-                exchange operations, payment gateways, and enterprise{" "}
+                banking (<span className="text-primary font-medium">Apache Fineract / Mifos</span>{" "}
+                for 3 microfinance institutions), stock exchange operations (5 years with Daiwa
+                Institute of Research Group), payment gateways, and enterprise{" "}
                 <span className="text-accent font-medium">ERP &amp; WMS</span>.
               </p>
               <p>
                 From architecting backends for 5,000+ peak concurrent payment users (2 President's
-                Awards) to automating batch workflows that cut manual ops by 60%, I focus on
-                high-stakes reliability: double-entry ledger consistency, financial risk models
-                (SIMM), and edge-case resilience.
+                Awards) to automating batch workflows with zero-downtime blue-green deployments, I
+                focus on high-stakes reliability: double-entry ledger consistency, financial risk
+                models (SIMM), and edge-case resilience.
               </p>
               <p>
                 Today, I pair enterprise engineering (Java, Spring Boot, PostgreSQL, Oracle) with
                 modern <span className="text-primary font-medium">AI-agent orchestration</span>{" "}
-                (Claude Code, MCP, SpecKit) to accelerate delivery without sacrificing precision.
+                (Claude Code, custom MCP servers, subagents, and SpecKit) to accelerate delivery
+                without sacrificing precision.
               </p>
               <p>
                 When I'm not coding I'm probably reading, exploring mountains, playing football, or
@@ -866,8 +948,10 @@ function About() {
               <p className="text-sm leading-relaxed text-foreground">
                 Delivering enterprise{" "}
                 <span className="text-accent font-medium">ERP / Warehouse Management (WMS)</span>{" "}
-                solutions for a confidential enterprise client — building on 6+ years including core
-                banking on <span className="text-primary font-medium">Mifos Fineract</span> at MSIS.
+                solutions for an enterprise software company in Bangkok — building on 6+ years
+                across core banking on{" "}
+                <span className="text-primary font-medium">Mifos Fineract</span> and capital markets
+                with Japanese clients.
               </p>
             </div>
           </div>
@@ -884,43 +968,48 @@ const FINTECH_EXPERIENCES = [
     code: "01",
     badge: "Core Banking Engine",
     title: "Mifos Fineract Core Banking Platform",
-    role: "Senior Full-Stack Software Engineer · MSIS Company",
-    period: "Feb 2025 — Jun 2026",
-    desc: "Architect and deliver production banking microservices on the open-source Mifos Fineract financial engine. Implemented double-entry general ledger accounting, loan/deposit lifecycle management, and automated Spring Batch processing schedulers that reduced manual operational intervention by 60%.",
+    role: "Senior Software Engineer · MSIS (Myanmar Software Integrated Solutions)",
+    period: "Feb 2025 — Jun 2026 · Remote",
+    desc: "Delivered Mifos/Fineract banking platforms to production for 3 Myanmar microfinance institutions. Built custom loan, savings, accounting, and MIS reporting on secured Spring Boot REST APIs, plus Spring Batch jobs for interest accrual, NPL compounding, and loan loss provisioning. Implemented blue-green zero-downtime deployment on Nginx with automatic rollback.",
     highlights: [
-      "3 banking microservices in production",
-      "15+ core banking endpoints (Loans, Deposits, GL)",
-      "Strict ACID transactions & zero ledger drift",
+      "Delivered platforms for 3 Myanmar microfinance institutions",
+      "Zero-downtime blue-green deployments via Nginx atomic symlinks",
+      "Spring Batch daily, monthly & year-end financial processing",
+      "One-command rollback with last 10 versioned release artifacts",
     ],
     tags: [
-      "Java 21",
-      "Spring Boot 3",
-      "Mifos Fineract",
+      "Java 17",
+      "Spring Boot",
       "Spring Batch",
-      "PostgreSQL",
       "Docker",
-      "Angular",
+      "Nginx",
+      "Tomcat 10",
+      "GitLab CI/CD",
+      "AWS Lightsail",
+      "MySQL",
     ],
   },
   {
     code: "02",
     badge: "Capital Markets & Settlement",
     title: "Stock Exchange Operations & Offshore Delivery",
-    role: "Software Engineer · DIR-ACE Technology (DAT)",
-    period: "Mar 2020 — Jan 2025",
-    desc: "Led offshore engineering delivery for Tokyo/Japanese enterprise financial clients through full SDLC. Managed requirements definition, automated regression test suites with Selenium, and refactored mission-critical legacy Oracle PL/SQL databases for high-precision stock trade derivative calculations.",
+    role: "Senior Software Engineer · DIR-ACE Technology (Daiwa Institute of Research Group)",
+    period: "Apr 2023 — Jan 2025 · Yangon",
+    desc: "Led offshore stock-exchange system projects for Japanese clients across the full SDLC, managing requirements definition and basic/detailed design documents. Built batch calculation engines and tuned SQL stored procedures for nightly trade reconciliation and settlement reporting. Mentored 11 engineers (including 4 junior developers).",
     highlights: [
       "11 engineers mentored & led across full SDLC",
       "🏆 President's Award for Productivity & QA (2024)",
-      "Automated regression suite with Selenium & Shell",
+      "Nightly trade reconciliation & batch settlement engines",
+      "Requirements definition & basic/detailed design with Japanese stakeholders",
     ],
     tags: [
       "Java",
       "Spring Boot",
-      "Oracle 19c PL/SQL",
-      "Selenium",
-      "JBoss",
-      "Shell Automation",
+      "PostgreSQL",
+      "Stored Procedures",
+      "Angular",
+      "Linux",
+      "Shell Script",
       "Requirements Definition",
     ],
   },
@@ -928,19 +1017,21 @@ const FINTECH_EXPERIENCES = [
     code: "03",
     badge: "High Scale & Payments",
     title: "Payment Gateways & High-Concurrency Systems",
-    role: "Full Stack Developer · MAJA (JLPT Platform)",
+    role: "Programmer / Full Stack · DIR-ACE Technology · MAJA (JLPT Platform)",
     period: "Nov 2020 — May 2023",
-    desc: "Engineered high-concurrency backend architecture supporting 5,000+ peak concurrent payment users under national rush registration with zero downtime. Integrated the 2C2P payment gateway with automated reconciliation and re-engineered PostgreSQL stored procedures for SIMM (Standard Initial Margin Model) derivative risk calculations.",
+    desc: "Engineered high-concurrency backend architecture supporting 5,000+ peak concurrent users with zero downtime. Integrated the 2C2P payment gateway with automated reconciliation and retries, and used row-level locking on exam seats to prevent over-booking under peak checkout load.",
     highlights: [
-      "5,000+ peak concurrent payment users with zero downtime",
-      "2C2P payment gateway & automated reconciliation",
+      "5,000+ peak concurrent users handled with zero downtime",
+      "2C2P payment gateway with idempotent reconciliation & retries",
+      "Row-level exam seat locking preventing overselling",
       "🏆 President's Award for Best System Development (2021)",
     ],
     tags: [
+      "Java 11",
       "Spring Boot",
       "PostgreSQL",
       "2C2P Gateway",
-      "SIMM Risk Model",
+      "Spring Security",
       "Cypress",
       "Rocky Linux",
     ],
@@ -949,15 +1040,24 @@ const FINTECH_EXPERIENCES = [
     code: "04",
     badge: "Supply Chain & Operations",
     title: "Enterprise ERP & Warehouse Management System",
-    role: "Full-Stack / Backend Engineer · Confidential Client (NDA)",
+    role: "Full-Stack Engineer · Enterprise Software Company, Bangkok",
     period: "Jul 2026 — Present",
-    desc: "Develop and maintain enterprise ERP modules covering Manufacturing (MFG), Bill of Materials (BOM), Inventory, Warehouse Management (WMS), Procurement, and Order Management. Spearheaded legacy modernization converting Java EE (JSP/Servlet) into a clean Spring Boot REST architecture with optimized Oracle PL/SQL stored procedures and triggers.",
+    desc: "Develop enterprise ERP modules covering Manufacturing (MFG), Bill of Materials (BOM), Inventory, Warehouse Management (WMS), Procurement, and Order Management. Participated in legacy modernization converting Java EE (JSP/Servlet) into a Spring Boot REST architecture, with optimized Oracle PL/SQL stored procedures and triggers.",
     highlights: [
-      "6 enterprise modules (MFG, BOM, Inventory, WMS, Procurement, Orders)",
+      "6 enterprise ERP modules (MFG, BOM, Inventory, WMS, Procurement, Orders)",
       "Modernized legacy Java EE (JSP/Servlet) to Spring Boot REST APIs",
-      "Optimized Oracle PL/SQL stored procedures & data patch scripts",
+      "Optimized Oracle PL/SQL stored procedures, triggers & data patch scripts",
+      "Spring Boot REST APIs integrated with React frontends",
     ],
-    tags: ["Spring Boot", "React", "Oracle PL/SQL", "Java EE", "WMS & Inventory", "REST APIs"],
+    tags: [
+      "Java",
+      "Spring Boot",
+      "React",
+      "Oracle PL/SQL",
+      "Java EE",
+      "Apache Tomcat",
+      "WMS & Inventory",
+    ],
   },
 ];
 
@@ -1097,8 +1197,8 @@ const AI_CAPABILITIES = [
     code: "07",
     badge: "Tooling & Velocity",
     enTitle: "AI Tooling Mastery & Engineering Velocity",
-    desc: "Leverage Claude Code, Cursor, and the Superpowers framework for autonomous GSD (Get Stuff Done) execution, backed by 7 completed Anthropic Skilljar courses.",
-    tags: ["Claude Code CLI", "Cursor", "Superpowers", "7 Courses Completed"],
+    desc: "Leverage Claude Code, Cursor, custom MCP tools, and subagents for autonomous GSD (Get Stuff Done) execution, backed by 10 completed Anthropic Academy courses, the DataCamp AI Engineer for Developers certification, and Vibe Code Tours Cohort 1.",
+    tags: ["Claude Code CLI", "Cursor", "Superpowers", "9 Anthropic Courses", "Vibe Code Tours"],
   },
 ];
 
@@ -1445,7 +1545,7 @@ function Recognition() {
           <aside className="lg:col-span-2 space-y-4">
             <div className="rounded-2xl border border-border bg-gradient-to-br from-accent/10 via-card to-primary/10 p-5">
               <div className="font-mono-tight text-[10px] uppercase tracking-widest text-accent mb-3">
-                Education
+                Education &amp; Credentials
               </div>
               <h3 className="font-display text-xl leading-tight">B.E. in Electronics</h3>
               <div className="text-sm text-muted-foreground mt-1">
@@ -1454,11 +1554,23 @@ function Recognition() {
               <ul className="mt-5 space-y-2 text-sm">
                 <li className="flex gap-2">
                   <span className="text-primary">✦</span>
-                  Project Award · Smart Home Automation
+                  ITPEC Fundamental IT Engineers Examination (FE) (2023 · Mutually recognized with
+                  Japan's IPA)
                 </li>
                 <li className="flex gap-2">
                   <span className="text-primary">✦</span>
-                  Student Union Leader
+                  Anthropic Academy — 10 Course Certificates (2026)
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-primary">✦</span>
+                  DataCamp — AI Engineer for Developers Associate (2026)
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-primary">✦</span>
+                  Vibe Code Tours — Cohort 1 Flagship (2026)
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-primary">✦</span>2 President's Awards (2021, 2024 · DAT)
                 </li>
               </ul>
             </div>
@@ -1468,16 +1580,17 @@ function Recognition() {
                 Continuous Learning
               </div>
               <p className="text-sm text-foreground/90 leading-relaxed">
-                Constantly expanding into Cloud Architecture, AI-assisted development, advanced
-                System Design, and deeper Financial Technology.
+                Constantly expanding into Autonomous Agent Systems, Cloud Architecture, AI-assisted
+                development, advanced System Design, and deeper Financial Technology.
               </p>
               <div className="mt-5 flex flex-wrap gap-1.5">
                 {[
                   "Anthropic Claude Code",
                   "Model Context Protocol (MCP)",
                   "SpecKit & SDD",
+                  "Subagents & Superpowers",
                   "Google Cloud (GCP)",
-                  "FinTech",
+                  "FinTech & Banking",
                 ].map((t) => (
                   <span
                     key={t}
@@ -1497,8 +1610,15 @@ function Recognition() {
 
 /* ----------------------------- CONTACT ----------------------------- */
 
-function Contact() {
+function Contact({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => void }) {
   const channels = [
+    {
+      label: "Download Resumes (PDF)",
+      v: "AI-Assisted Engineer & Core Backend (2 Tracks)",
+      onClick: () => onOpenResume("ai"),
+      icon: "📄",
+      isAction: true,
+    },
     {
       label: "Email",
       v: "winnaingsoe6666@gmail.com",
@@ -1570,34 +1690,52 @@ function Contact() {
 
           <div className="lg:col-span-5">
             <div className="rounded-2xl border border-border bg-card divide-y divide-border overflow-hidden">
-              {channels.map((c) => (
-                <a
-                  key={c.label}
-                  href={c.href}
-                  target={c.href.startsWith("http") ? "_blank" : undefined}
-                  rel="noreferrer noopener"
-                  className="flex items-center gap-4 px-5 py-4 md:py-4 hover:bg-background active:bg-muted active:scale-[0.98] transition-all group touch-manipulation"
-                >
-                  <span className="size-10 rounded-full border border-border flex items-center justify-center font-mono-tight text-sm text-primary group-hover:border-primary/60 transition-colors">
-                    {c.label === "GitHub" ? (
-                      <svg className="size-[18px]" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.73.083-.73 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z" />
-                      </svg>
-                    ) : (
-                      c.icon
-                    )}
-                  </span>
-                  <div className="flex-1 min-w-0">
-                    <div className="font-mono-tight text-[10px] uppercase tracking-widest text-muted-foreground">
-                      {c.label}
+              {channels.map((c) => {
+                const isBtn = "isAction" in c && c.isAction;
+                const Content = (
+                  <>
+                    <span className="size-10 rounded-full border border-border flex items-center justify-center font-mono-tight text-sm text-primary group-hover:border-primary/60 transition-colors">
+                      {c.label === "GitHub" ? (
+                        <svg className="size-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.73.083-.73 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z" />
+                        </svg>
+                      ) : (
+                        c.icon
+                      )}
+                    </span>
+                    <div className="flex-1 min-w-0 text-left">
+                      <div className="font-mono-tight text-[10px] uppercase tracking-widest text-muted-foreground">
+                        {c.label}
+                      </div>
+                      <div className="truncate text-foreground/90">{c.v}</div>
                     </div>
-                    <div className="truncate">{c.v}</div>
-                  </div>
-                  <span className="text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all">
-                    →
-                  </span>
-                </a>
-              ))}
+                    <span className="text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all">
+                      →
+                    </span>
+                  </>
+                );
+
+                return isBtn ? (
+                  <button
+                    key={c.label}
+                    type="button"
+                    onClick={c.onClick}
+                    className="w-full flex items-center gap-4 px-5 py-4 hover:bg-background active:bg-muted active:scale-[0.98] transition-all group touch-manipulation cursor-pointer border-0 bg-transparent text-left"
+                  >
+                    {Content}
+                  </button>
+                ) : (
+                  <a
+                    key={c.label}
+                    href={c.href}
+                    target={c.href?.startsWith("http") ? "_blank" : undefined}
+                    rel="noreferrer noopener"
+                    className="flex items-center gap-4 px-5 py-4 hover:bg-background active:bg-muted active:scale-[0.98] transition-all group touch-manipulation"
+                  >
+                    {Content}
+                  </a>
+                );
+              })}
             </div>
 
             <div className="mt-4 rounded-xl border border-primary/30 bg-primary/5 p-4 flex items-center gap-3">
