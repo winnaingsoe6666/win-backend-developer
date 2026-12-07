@@ -1547,7 +1547,7 @@ function Recognition() {
               <div className="font-mono-tight text-[10px] uppercase tracking-widest text-accent mb-3">
                 Education &amp; Credentials
               </div>
-              <h3 className="font-display text-xl leading-tight">B.E. in Electronics</h3>
+              <h3 className="font-display text-xl leading-tight">Bachelor of Engineering in Electronics</h3>
               <div className="text-sm text-muted-foreground mt-1">
                 Technological University, Kalay · 2012 — 2018
               </div>
