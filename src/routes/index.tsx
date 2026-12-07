@@ -697,7 +697,7 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
                 href="#work"
                 className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 active:scale-[0.97] transition-all touch-manipulation"
               >
-                See selected work
+                View work
                 <span className="transition-transform group-hover:translate-x-1">→</span>
               </a>
 
@@ -707,10 +707,7 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
                 className="group inline-flex items-center justify-center gap-2 rounded-full border border-primary/50 bg-primary/10 px-4 py-2.5 text-sm font-medium text-primary hover:bg-primary hover:text-primary-foreground active:scale-[0.97] transition-all touch-manipulation cursor-pointer"
               >
                 <FileText className="size-4" />
-                <span>Resume / CV</span>
-                <span className="text-[10px] font-mono-tight uppercase px-1.5 py-0.5 rounded-full bg-primary/20 text-primary group-hover:bg-primary-foreground/20 group-hover:text-primary-foreground">
-                  PDF
-                </span>
+                <span>Resume</span>
               </button>
 
               <a
@@ -718,7 +715,7 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium hover:border-primary/60 hover:text-primary active:scale-[0.97] transition-all touch-manipulation"
               >
                 <Mail className="size-4" />
-                Get in touch
+                Contact
               </a>
 
               <a
