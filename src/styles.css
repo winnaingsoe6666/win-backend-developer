@@ -81,13 +81,13 @@
   /* Code surface + syntax (dark) */
   --code-bg: oklch(0.16 0.014 160);
   --code-fg: oklch(0.92 0.02 85);
-  --code-border: oklch(0.30 0.014 160 / 60%);
+  --code-border: oklch(0.3 0.014 160 / 60%);
   --code-muted: oklch(0.55 0.016 160);
   --syntax-keyword: oklch(0.84 0.18 152);
   --syntax-string: oklch(0.78 0.15 60);
   --syntax-number: oklch(0.78 0.13 200);
   --syntax-function: oklch(0.86 0.14 95);
-  --syntax-comment: oklch(0.50 0.02 160);
+  --syntax-comment: oklch(0.5 0.02 160);
   --syntax-punctuation: oklch(0.65 0.02 160);
 
   --wave-filter: none;
@@ -98,7 +98,6 @@
   --pulse-color-transparent: oklch(0.84 0.18 152 / 0);
 }
 
-
 .dark {
   --background: oklch(0.14 0.012 160);
   --foreground: oklch(0.95 0.02 85);
@@ -106,51 +105,50 @@
 
 /* ----------------------------- LIGHT (parchment + ink) ----------------------------- */
 .theme-light {
-  --ink-deep: oklch(0.20 0.014 160);
+  --ink-deep: oklch(0.2 0.014 160);
   --ink: oklch(0.28 0.014 160);
   --parchment: oklch(0.97 0.018 85);
   --signal: oklch(0.58 0.17 152);
   --copper: oklch(62% 0.11295 223.747);
 
   --background: oklch(0.97 0.018 85);
-  --foreground: oklch(0.20 0.014 160);
+  --foreground: oklch(0.2 0.014 160);
   --card: oklch(0.99 0.012 85);
-  --card-foreground: oklch(0.20 0.014 160);
+  --card-foreground: oklch(0.2 0.014 160);
   --popover: oklch(0.99 0.012 85);
-  --popover-foreground: oklch(0.20 0.014 160);
+  --popover-foreground: oklch(0.2 0.014 160);
   --primary: oklch(0.58 0.17 152);
   --primary-foreground: oklch(0.98 0.02 85);
   --secondary: oklch(0.92 0.02 85);
-  --secondary-foreground: oklch(0.20 0.014 160);
+  --secondary-foreground: oklch(0.2 0.014 160);
   --muted: oklch(0.93 0.018 85);
   --muted-foreground: oklch(0.42 0.018 160);
   --accent: oklch(0.55 0.15 50);
   --accent-foreground: oklch(0.98 0.02 85);
-  --border: oklch(0.20 0.014 160 / 14%);
-  --input: oklch(0.20 0.014 160 / 18%);
+  --border: oklch(0.2 0.014 160 / 14%);
+  --input: oklch(0.2 0.014 160 / 18%);
   --ring: oklch(0.58 0.17 152);
 
   /* Code surface + syntax (light) */
   --code-bg: oklch(0.94 0.018 85);
   --code-fg: oklch(0.22 0.014 160);
-  --code-border: oklch(0.20 0.014 160 / 12%);
-  --code-muted: oklch(0.50 0.018 160);
+  --code-border: oklch(0.2 0.014 160 / 12%);
+  --code-muted: oklch(0.5 0.018 160);
   --syntax-keyword: oklch(0.46 0.16 152);
   --syntax-string: oklch(0.48 0.14 50);
-  --syntax-number: oklch(0.50 0.14 240);
+  --syntax-number: oklch(0.5 0.14 240);
   --syntax-function: oklch(0.52 0.16 280);
   --syntax-comment: oklch(0.58 0.02 160);
-  --syntax-punctuation: oklch(0.40 0.014 160);
+  --syntax-punctuation: oklch(0.4 0.014 160);
 
   --pulse-color: oklch(0.58 0.17 152 / 0.6);
   --pulse-color-transparent: oklch(0.58 0.17 152 / 0);
 }
 
-
 /* ---- SUNSET — warm amber → coral → deep twilight blue ---- */
 .theme-sunset {
-  --ink-deep: oklch(0.20 0.04 260);
-  --ink: oklch(0.30 0.04 260);
+  --ink-deep: oklch(0.2 0.04 260);
+  --ink: oklch(0.3 0.04 260);
   --parchment: oklch(0.94 0.04 75);
   --signal: oklch(0.58 0.16 185);
   --copper: oklch(0.62 0.15 45);
@@ -163,14 +161,14 @@
   --popover-foreground: oklch(0.22 0.05 265);
   --primary: oklch(0.58 0.17 30);
   --primary-foreground: oklch(0.99 0.01 80);
-  --secondary: oklch(0.90 0.04 70);
+  --secondary: oklch(0.9 0.04 70);
   --secondary-foreground: oklch(0.28 0.05 265);
   --muted: oklch(0.92 0.03 75);
   --muted-foreground: oklch(0.48 0.06 55);
   --accent: oklch(0.68 0.16 65);
   --accent-foreground: oklch(0.22 0.05 265);
-  --border: oklch(0.50 0.08 40 / 16%);
-  --input: oklch(0.50 0.08 40 / 20%);
+  --border: oklch(0.5 0.08 40 / 16%);
+  --input: oklch(0.5 0.08 40 / 20%);
   --ring: oklch(0.58 0.17 30);
 
   --wave-filter: sepia(0.6) saturate(2.5) hue-rotate(0deg) brightness(1.1) contrast(1.05);
@@ -180,19 +178,18 @@
   /* Code surface + syntax (sunset) */
   --code-bg: oklch(0.92 0.03 75);
   --code-fg: oklch(0.24 0.04 265);
-  --code-border: oklch(0.50 0.08 40 / 14%);
-  --code-muted: oklch(0.50 0.06 55);
-  --syntax-keyword: oklch(0.50 0.16 30);
+  --code-border: oklch(0.5 0.08 40 / 14%);
+  --code-muted: oklch(0.5 0.06 55);
+  --syntax-keyword: oklch(0.5 0.16 30);
   --syntax-string: oklch(0.52 0.14 45);
-  --syntax-number: oklch(0.50 0.14 260);
-  --syntax-function: oklch(0.50 0.15 280);
+  --syntax-number: oklch(0.5 0.14 260);
+  --syntax-function: oklch(0.5 0.15 280);
   --syntax-comment: oklch(0.55 0.04 65);
-  --syntax-punctuation: oklch(0.40 0.06 50);
+  --syntax-punctuation: oklch(0.4 0.06 50);
 
   --pulse-color: oklch(0.58 0.17 30 / 0.6);
   --pulse-color-transparent: oklch(0.58 0.17 30 / 0);
 }
-
 
 @layer base {
   * {
@@ -318,31 +315,47 @@
 }
 
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 @utility animate-marquee {
   animation: marquee 40s linear infinite;
 }
 
 @keyframes blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 @utility animate-blink {
   animation: blink 1.1s steps(1) infinite;
 }
 
 @keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 var(--pulse-color, oklch(0.84 0.18 152 / 0.6)); }
-  50% { box-shadow: 0 0 0 8px var(--pulse-color-transparent, oklch(0.84 0.18 152 / 0)); }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--pulse-color, oklch(0.84 0.18 152 / 0.6));
+  }
+  50% {
+    box-shadow: 0 0 0 8px var(--pulse-color-transparent, oklch(0.84 0.18 152 / 0));
+  }
 }
 @utility pulse-dot {
   animation: pulse-dot 2s ease-in-out infinite;
 }
 
 @keyframes float-3d {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0) rotateY(-2deg) scale(1);
   }
   50% {
@@ -350,8 +363,15 @@
   }
 }
 @keyframes glow-breathe {
-  0%, 100% { opacity: 0.6; filter: blur(40px); }
-  50% { opacity: 1; filter: blur(50px); }
+  0%,
+  100% {
+    opacity: 0.6;
+    filter: blur(40px);
+  }
+  50% {
+    opacity: 1;
+    filter: blur(50px);
+  }
 }
 @utility animate-float {
   animation: float-3d 8s ease-in-out infinite;
@@ -477,23 +497,39 @@
 }
 
 @keyframes aurora-drift-1 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-15vw, 10vh, 0) scale(1.15); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-15vw, 10vh, 0) scale(1.15);
+  }
 }
 
 @keyframes aurora-drift-2 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(12vw, -8vh, 0) scale(1.1); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(12vw, -8vh, 0) scale(1.1);
+  }
 }
 
 @keyframes aurora-drift-3 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-8vw, -12vh, 0) scale(1.2); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-8vw, -12vh, 0) scale(1.2);
+  }
 }
 
 @keyframes aurora-drift-4 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(10vw, 6vh, 0) scale(1.08); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(10vw, 6vh, 0) scale(1.08);
+  }
 }
 
 /* ----------------------------- CODE BLOCKS ----------------------------- */
@@ -548,7 +584,9 @@
 }
 
 @keyframes blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
 /* ----------------------------- SCROLL PROGRESS BAR ----------------------------- */
@@ -773,4 +811,252 @@ a[target="_blank"]::after {
 
 @utility safe-area-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ----------------------------- DARK-ONLY HERO BACKDROP ----------------------------- */
+/* Dark theme replaces the photographic wave with a quiet dot grid + emerald glow.
+   Light and sunset keep the original wave image. */
+.hero-dark-backdrop {
+  display: none;
+}
+
+:root:not(.theme-light):not(.theme-sunset) .hero-bg-wave {
+  display: none;
+}
+
+:root:not(.theme-light):not(.theme-sunset) .hero-dark-backdrop {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    /* top spotlight */
+    radial-gradient(
+      ellipse 60% 45% at 50% -8%,
+      color-mix(in oklch, var(--color-primary) 16%, transparent),
+      transparent 70%
+    ),
+    /* soft teal glow behind terminal */
+    radial-gradient(
+        ellipse 35% 45% at 78% 50%,
+        color-mix(in oklch, oklch(0.75 0.12 200) 10%, transparent),
+        transparent 70%
+      ),
+    /* dot grid (32px, aligned with decoration nodes at 64px) */
+    radial-gradient(
+        circle at 1px 1px,
+        color-mix(in oklch, var(--color-foreground) 14%, transparent) 1px,
+        transparent 0
+      );
+  background-size:
+    auto,
+    auto,
+    32px 32px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 30%, #000 35%, transparent 95%);
+}
+
+/* ----------------------------- DARK-ONLY HERO DECORATION (dot style) ----------------------------- */
+/* Everything is built from dots on the same 32px lattice as the backdrop. */
+.hero-dark-decor {
+  display: none;
+}
+
+:root:not(.theme-light):not(.theme-sunset) .hero-dark-decor {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 35%, #000 40%, transparent 95%);
+}
+
+/* dot trails: a band of lattice dots that lights up as a sweep passes */
+.hero-dark-decor .trail-h,
+.hero-dark-decor .trail-v {
+  position: absolute;
+  --dot: var(--color-primary);
+}
+.hero-dark-decor .trail-v {
+  --dot: oklch(0.78 0.12 200);
+}
+.hero-dark-decor .trail-h {
+  left: 0;
+  right: 0;
+  height: 6px;
+  margin-top: -2px;
+  background: radial-gradient(circle at 3px 3px, var(--dot) 1.6px, transparent 2.4px) -2px 0 / 32px
+    6px;
+  mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent);
+  mask-size: 320px 100%;
+  mask-repeat: no-repeat;
+  animation: hero-trail-h 8s linear infinite;
+  filter: drop-shadow(0 0 4px var(--dot));
+}
+.hero-dark-decor .trail-v {
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  margin-left: -2px;
+  background: radial-gradient(circle at 3px 3px, var(--dot) 1.6px, transparent 2.4px) 0 -2px / 6px
+    32px;
+  mask-image: linear-gradient(180deg, transparent, #000 40%, #000 60%, transparent);
+  mask-size: 100% 260px;
+  mask-repeat: no-repeat;
+  animation: hero-trail-v 10s linear infinite;
+  filter: drop-shadow(0 0 4px var(--dot));
+}
+@keyframes hero-trail-h {
+  from {
+    mask-position: -320px 0;
+  }
+  to {
+    mask-position: calc(100% + 320px) 0;
+  }
+}
+@keyframes hero-trail-v {
+  from {
+    mask-position: 0 -260px;
+  }
+  to {
+    mask-position: 0 calc(100% + 260px);
+  }
+}
+
+/* nodes: brighter lattice dots with a ripple ring */
+.hero-dark-decor .node {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -2px 0 0 -2px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  box-shadow: 0 0 10px 1px color-mix(in oklch, var(--color-primary) 70%, transparent);
+  animation: hero-node 4s ease-in-out infinite;
+}
+.hero-dark-decor .node.alt {
+  background: oklch(0.78 0.12 200);
+  box-shadow: 0 0 10px 1px color-mix(in oklch, oklch(0.78 0.12 200) 70%, transparent);
+}
+.hero-dark-decor .node::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 1px dotted currentColor;
+  color: inherit;
+  opacity: 0;
+  animation: hero-ripple 4s ease-out infinite;
+  animation-delay: inherit;
+  border-color: color-mix(in oklch, var(--color-primary) 80%, transparent);
+}
+@keyframes hero-node {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+@keyframes hero-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(6);
+    opacity: 0;
+  }
+}
+
+/* dotted orbits behind the terminal */
+.hero-dark-decor .orbit {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+}
+.hero-dark-decor .orbit-1 {
+  width: 560px;
+  height: 560px;
+  margin-right: -40px;
+  border: 2px dotted color-mix(in oklch, var(--color-primary) 45%, transparent);
+  animation: hero-orbit 60s linear infinite;
+}
+.hero-dark-decor .orbit-2 {
+  width: 760px;
+  height: 760px;
+  margin-right: -140px;
+  border: 2px dotted color-mix(in oklch, var(--color-foreground) 14%, transparent);
+  animation: hero-orbit 90s linear infinite reverse;
+}
+.hero-dark-decor .orbit::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  box-shadow: 0 0 10px var(--color-primary);
+}
+@keyframes hero-orbit {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+/* dot clusters: small 3x3 / 4x2 blocks of brighter lattice dots ("data packets") */
+.hero-dark-decor .cluster {
+  position: absolute;
+  margin: -3px 0 0 -3px;
+  background: radial-gradient(
+      circle at 3px 3px,
+      color-mix(in oklch, var(--color-primary) 75%, transparent) 1.6px,
+      transparent 2.4px
+    )
+    0 0 / 32px 32px;
+  animation: hero-cluster 6s ease-in-out infinite;
+}
+.hero-dark-decor .cluster.alt {
+  background-image: radial-gradient(
+    circle at 3px 3px,
+    color-mix(in oklch, oklch(0.78 0.12 200) 75%, transparent) 1.6px,
+    transparent 2.4px
+  );
+}
+@keyframes hero-cluster {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-dark-decor *,
+  .hero-dark-decor *::after {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero-dark-decor .orbit,
+  .hero-dark-decor .cluster {
+    display: none;
+  }
+}
+
+/* Dark hero uses the dot grid instead of the line grid */
+:root:not(.theme-light):not(.theme-sunset) #top > .grid-bg {
+  display: none;
 }

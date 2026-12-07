@@ -629,6 +629,34 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
           maskImage: "radial-gradient(circle at 70% 40%, #000 20%, transparent 70%)",
         }}
       />
+      <div className="hero-dark-backdrop" aria-hidden />
+      <div className="hero-dark-decor" aria-hidden>
+        <span className="trail-h" style={{ top: 192 }} />
+        <span className="trail-h" style={{ top: 448, animationDelay: "-4s" }} />
+        <span className="trail-v" style={{ left: 768, animationDelay: "-3s" }} />
+        <span className="trail-v" style={{ left: 1152, animationDelay: "-7s" }} />
+        <span className="node" style={{ left: 192, top: 128 }} />
+        <span className="node alt" style={{ left: 576, top: 64, animationDelay: "-1s" }} />
+        <span className="node" style={{ left: 1024, top: 192, animationDelay: "-2s" }} />
+        <span className="node alt" style={{ left: 1344, top: 320, animationDelay: "-3s" }} />
+        <span className="node" style={{ left: 320, top: 576, animationDelay: "-1.5s" }} />
+        <span className="node alt" style={{ left: 896, top: 640, animationDelay: "-2.5s" }} />
+        <span className="orbit orbit-1" />
+        <span className="orbit orbit-2" />
+        <span className="cluster" style={{ left: 1312, top: 96, width: 96, height: 96 }} />
+        <span
+          className="cluster alt"
+          style={{ left: 64, top: 704, width: 128, height: 64, animationDelay: "-2s" }}
+        />
+        <span
+          className="cluster"
+          style={{ left: 1376, top: 608, width: 96, height: 64, animationDelay: "-4s" }}
+        />
+        <span
+          className="cluster alt"
+          style={{ left: 640, top: 32, width: 128, height: 32, animationDelay: "-3s" }}
+        />
+      </div>
       <div className="absolute inset-0 grid-bg opacity-[0.15] pointer-events-none" aria-hidden />
 
       <div className="relative mx-auto max-w-7xl px-6 md:px-10 w-full">
