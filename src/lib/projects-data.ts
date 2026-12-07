@@ -187,7 +187,7 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
       { value: "5", label: "parallel worker processes" },
       { value: "2", label: "datastores (Redis + Oracle)" },
     ],
-    ogImage: "/og-tiktok-scraping.jpg",
+    ogImage: "/og-data-ingestion.png",
     ogImageAlt:
       "Multi-Source Data Ingestion & Analytics Platform — Win Naing Soe project case study",
   },
