@@ -100,7 +100,7 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
     metrics: [
       { value: "11", label: "engineers led" },
       { value: "1", label: "President's Award (2024)" },
-      { value: "21mo", label: "uninterrupted delivery cadence" },
+      { value: "4", label: "junior developers onboarded" },
     ],
     ogImage: "/og-stockexchange.jpg",
     ogImageAlt: "Stock Exchange Operations Platform — Win Naing Soe project case study",
@@ -141,16 +141,16 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
     ogImageAlt: "JLPT National Registration System — Win Naing Soe project case study",
   },
   {
-    slug: "tiktok-scraping-platform",
-    name: "Multi-Platform Scraping & Analytics Platform",
+    slug: "data-ingestion-platform",
+    name: "Multi-Source Data Ingestion & Analytics Platform",
     tagline:
-      "Production data pipeline that scrapes TikTok Shop & EchoTik behind anti-bot defenses and lands audit-grade analytics.",
+      "Three-service data ingestion pipeline that lands audit-grade analytics with idempotent, failure-safe imports.",
     description:
-      "Designed and built a production-oriented data pipeline that scrapes e-commerce and creator data from TikTok Shop and EchoTik, and lands it in a canonical, audit-grade analytics database for downstream reporting. The system spans three independently deployable services — a React admin console, a NestJS/BullMQ scraping engine, and a Spring Boot/Oracle analytics API — chosen deliberately because the three layers have genuinely different concerns: user-facing job control, browser-automation orchestration under anti-bot pressure, and long-term relational data integrity.",
+      "Designed and built a data ingestion pipeline that collects e-commerce and creator data from multiple external sources and lands it in a canonical, audit-grade analytics database for downstream reporting. The system spans three independently deployable services — a React admin console, a NestJS/BullMQ ingestion engine, and a Spring Boot/Oracle analytics API — chosen deliberately because the three layers have genuinely different concerns: user-facing job control, rate-limited worker orchestration, and long-term relational data integrity.",
     role: "Full-Stack / Systems Engineer",
     period: "2025 — Present",
     client: "Personal / R&D",
-    domain: "Data Engineering · E-Commerce Analytics · Web Scraping",
+    domain: "Data Engineering · E-Commerce Analytics",
     tags: ["Data Pipeline", "Full Stack", "Systems Engineering"],
     stack: [
       "React 19",
@@ -165,22 +165,22 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
       "Docker",
     ],
     problem:
-      "Scraping competitor intelligence across TikTok Shop and EchoTik required extracting deeply authenticated, rate-limited, anti-bot-protected data without triggering account suspensions or creating noisy duplicate rows in analytical records.",
+      "Collecting analytics data from multiple authenticated, rate-limited external sources required strict session and request budgeting, recovery from upstream failures, and protection against noisy duplicate rows in analytical records.",
     architectureSummary:
-      "Separated concerns across 3 independently scalable services: a React admin UI, a NestJS/BullMQ scraper with Redis Lua-scripted locks and circuit breaker, and a Spring Boot/Oracle analytics API with isolated REQUIRES_NEW audit transactions.",
+      "Separated concerns across 3 independently scalable services: a React admin UI, a NestJS/BullMQ ingestion engine with Redis Lua-scripted locks and circuit breaker, and a Spring Boot/Oracle analytics API with isolated REQUIRES_NEW audit transactions.",
     tradeoffs: [
       "BullMQ/Redis vs Database Job Polling: Kept fast, atomic, short-lived execution state in Redis and permanent business data in Oracle, matching each datastore strictly to its operational strengths.",
       "Independent Audit Bookkeeping: Engineered import pipeline so job/audit bookkeeping commits in its own transaction (REQUIRES_NEW) independent of master-upsert steps, guaranteeing audit trail survival even on write failures.",
     ],
     impact:
-      "Architected a three-service system along real operational boundaries, surviving hostile anti-bot defenses while producing data clean enough to trust for analytics — with an audit trail that survives failure, not just success.",
+      "Architected a three-service system along real operational boundaries, recovering on its own from upstream failures while producing data clean enough to trust for analytics — with an audit trail that survives failure, not just success.",
     highlights: [
-      "Built a session-coordination layer (Redis-backed) that serializes all EchoTik scraping to a single active session across 5 parallel workers, using atomic Lua-scripted locks, jittered delays, per-session API-call budgets, and a circuit breaker with exponential backoff.",
+      "Built a Redis-backed session-coordination layer across 5 parallel workers, using atomic Lua-scripted locks, jittered delays, per-session API-call budgets, and a circuit breaker with exponential backoff.",
       "Chose BullMQ/Redis over a polling database table for job orchestration — keeping fast, atomic, short-lived execution state in Redis and permanent business data in Oracle, each in the datastore best suited to its purpose.",
-      "Every scraped record is content-hashed and checked against a freshness window before syncing, so re-running a scrape against unchanged data doesn't create redundant writes or noisy history.",
+      "Every imported record is content-hashed and checked against a freshness window before syncing, so re-running an import against unchanged data doesn't create redundant writes or noisy history.",
       "Designed the import pipeline so job/audit bookkeeping commits in its own transaction (REQUIRES_NEW), independent of the master-upsert step — so the audit trail survives even when the write itself fails and rolls back.",
       "Separated master business identity (CREATOR → CREATOR_PLATFORM) from insert-only daily snapshots (CREATOR_METRIC, CREATOR_COMMERCE) in a 3NF-oriented schema, so historical trend data is never overwritten.",
-      "Bridged three identifier spaces (BullMQ job id, analytics SCRAPE_JOB audit row, platform natural business key) explicitly at each hand-off, keeping each layer's identifier scheme simple and fit for its own purpose.",
+      "Bridged three identifier spaces (BullMQ job id, analytics import-job audit row, source natural business key) explicitly at each hand-off, keeping each layer's identifier scheme simple and fit for its own purpose.",
     ],
     metrics: [
       { value: "3", label: "independently deployable services" },
@@ -188,7 +188,8 @@ export const PROJECT_DETAILS: ProjectDetail[] = [
       { value: "2", label: "datastores (Redis + Oracle)" },
     ],
     ogImage: "/og-tiktok-scraping.jpg",
-    ogImageAlt: "Multi-Platform Scraping & Analytics Platform — Win Naing Soe project case study",
+    ogImageAlt:
+      "Multi-Source Data Ingestion & Analytics Platform — Win Naing Soe project case study",
   },
   {
     slug: "evolvia",

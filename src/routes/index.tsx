@@ -25,8 +25,7 @@ const PROJECT_SLUG_MAP: Record<string, string> = {
   "JLPT National Registration System": "jlpt-registration",
   "JLPT Registration System": "jlpt-registration",
   JLPT: "jlpt-registration",
-  "Multi-Platform Scraping & Analytics Platform": "tiktok-scraping-platform",
-  "TikTok Scraping Platform": "tiktok-scraping-platform",
+  "Multi-Source Data Ingestion & Analytics Platform": "data-ingestion-platform",
   "Evolvia — Personal AI OS": "evolvia",
   Evolvia: "evolvia",
   "CrossMart — Cross-Border Marketplace": "crossmart",
@@ -325,12 +324,12 @@ const PROJECTS = [
     featured: true,
   },
   {
-    name: "Multi-Platform Scraping & Analytics Platform",
-    slug: "tiktok-scraping-platform",
+    name: "Multi-Source Data Ingestion & Analytics Platform",
+    slug: "data-ingestion-platform",
     tags: ["Distributed Systems", "Full Stack", "Data Pipeline"],
     role: "Full-Stack / Systems Engineer",
     impact:
-      "Production data pipeline scraping TikTok Shop & EchoTik behind anti-bot defenses, landing audit-grade analytics across 3 independently deployable services.",
+      "Personal R&D data ingestion pipeline landing audit-grade analytics across 3 independently deployable services, with Redis-coordinated workers, circuit breakers and idempotent imports.",
     stack: ["React 19", "NestJS 11", "BullMQ", "Spring Boot 3", "Oracle 19c", "Redis"],
     featured: true,
   },
@@ -396,7 +395,7 @@ const PROJECTS = [
     role: "Backend Developer",
     impact:
       "Performance tracking for monitoring KPIs across departments with interactive dashboards.",
-    stack: ["Java", "Spring Boot", "MySQL", "React"],
+    stack: ["Java", "Spring Boot", "Angular", "PostgreSQL"],
   },
   {
     name: "Offshore Development System",
@@ -1547,7 +1546,9 @@ function Recognition() {
               <div className="font-mono-tight text-[10px] uppercase tracking-widest text-accent mb-3">
                 Education &amp; Credentials
               </div>
-              <h3 className="font-display text-xl leading-tight">Bachelor of Engineering in Electronics</h3>
+              <h3 className="font-display text-xl leading-tight">
+                Bachelor of Engineering in Electronics
+              </h3>
               <div className="text-sm text-muted-foreground mt-1">
                 Technological University, Kalay · 2012 — 2018
               </div>
