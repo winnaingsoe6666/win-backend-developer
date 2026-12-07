@@ -665,7 +665,7 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
         {/* meta row */}
         <div className="flex items-center gap-4 mb-6 font-mono-tight text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
           <span className="text-primary">◆</span>
-          <span>Portfolio · v2026</span>
+          <span>Portfolio · v2026.12</span>
           <span className="hidden md:block flex-1 hairline" />
           <span className="hidden md:inline">Bangkok · Open to Remote</span>
         </div>
@@ -1784,7 +1784,7 @@ function Footer() {
         </div>
         <div className="flex items-center gap-2">
           <span className="inline-block size-1.5 rounded-full bg-primary" />
-          <span>built · v2026.06</span>
+          <span>built · v2026.12</span>
           <span className="animate-blink text-primary">▍</span>
         </div>
       </div>
