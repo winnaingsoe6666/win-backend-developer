@@ -466,6 +466,17 @@ const RECOGNITION: Recognition[] = [
         href: "https://itpec.org/statsandresults/all-passers-information/Myanmar/2023S_FE.pdf",
       },
       { label: "ITPEC", href: "https://itpec.org/" },
+      { label: "View certificate", href: "/certs/itpec-fe-2023.jpg" },
+    ],
+  },
+  {
+    title: "DAT Offshore Technical Level 2",
+    org: "DIR-ACE Technology (Daiwa Institute of Research Group)",
+    date: "2022 · 2023",
+    note: "Company technical certification for offshore engineers (オフショア技術レベル2級). Passed in September 2022 and again in September 2023.",
+    links: [
+      { label: "View 2023 certificate", href: "/certs/dat-offshore-level-2-2023.jpg" },
+      { label: "View 2022 certificate", href: "/certs/dat-offshore-level-2-2022.jpg" },
     ],
   },
   {
@@ -475,16 +486,18 @@ const RECOGNITION: Recognition[] = [
     note: "Recognized for leading offshore capital markets delivery with zero critical defects, code review leadership, and unit testing practices.",
   },
   {
-    title: "President's Award for Best System Development",
-    org: "DIR-ACE Technology (Daiwa Institute of Research Group)",
+    title: "Best System Development Award",
+    org: "DIR-ACE Technology (Daiwa Institute of Research Group) · from the CEO & President",
     date: "09 / 2021",
     note: "For outstanding contribution to the JLPT National Registration System handling 5,000+ peak concurrent users with 2C2P payment reconciliation and row-level locking.",
+    links: [{ label: "View certificate", href: "/certs/best-system-development-award-2021.webp" }],
   },
   {
     title: "Quality Assurance Award",
     org: "DIR-ACE Technology",
     date: "09 / 2021",
     note: "Recognized for productivity, test automation, and code quality during an internal financial systems engagement.",
+    links: [{ label: "View certificate", href: "/certs/quality-assurance-award-2021.webp" }],
   },
   {
     title: "Java Web Development — Talent Program",
