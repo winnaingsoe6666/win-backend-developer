@@ -424,13 +424,6 @@ const VIBECODE_VERIFY_URL = "https://vibecode.tours/verify/winnaingsoe6666/";
 
 const RECOGNITION: Recognition[] = [
   {
-    title: "Anthropic Academy — 10 Course Certificates",
-    org: "Anthropic Academy",
-    date: "2026",
-    note: "Completed 10 courses: Building with the Claude API, MCP: Advanced Topics, Introduction to MCP, Claude Code in Action, Claude Code 101, Agent Skills, Subagents, Introduction to Evals, Claude Platform 101, and Claude 101.",
-    links: [{ label: "Verify certificates", href: VIBECODE_VERIFY_URL }],
-  },
-  {
     title: "DataCamp — AI Engineer for Developers Associate",
     org: "DataCamp",
     date: "11 / 2026",
@@ -441,6 +434,13 @@ const RECOGNITION: Recognition[] = [
         href: "https://www.datacamp.com/certificate/AIEDA0011309436287",
       },
     ],
+  },
+  {
+    title: "Anthropic Academy — 10 Course Certificates",
+    org: "Anthropic Academy",
+    date: "2026",
+    note: "Completed 10 courses: Building with the Claude API, MCP: Advanced Topics, Introduction to MCP, Claude Code in Action, Claude Code 101, Agent Skills, Subagents, Introduction to Evals, Claude Platform 101, and Claude 101.",
+    links: [{ label: "Verify certificates", href: VIBECODE_VERIFY_URL }],
   },
   {
     title: "Vibe Code Tours — Cohort 1",
