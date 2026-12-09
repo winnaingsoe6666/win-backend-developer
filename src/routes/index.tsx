@@ -486,8 +486,8 @@ const RECOGNITION: Recognition[] = [
     note: "Recognized for leading offshore capital markets delivery with zero critical defects, code review leadership, and unit testing practices.",
   },
   {
-    title: "Best System Development Award",
-    org: "DIR-ACE Technology (Daiwa Institute of Research Group) · from the CEO & President",
+    title: "President's Award for Best System Development",
+    org: "DIR-ACE Technology (Daiwa Institute of Research Group) · certificate: Best System Development Award",
     date: "09 / 2021",
     note: "For outstanding contribution to the JLPT National Registration System handling 5,000+ peak concurrent users with 2C2P payment reconciliation and row-level locking.",
     links: [{ label: "View certificate", href: "/certs/best-system-development-award-2021.webp" }],
