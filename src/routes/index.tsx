@@ -5,7 +5,8 @@ import { PROJECT_DETAILS } from "@/lib/projects-data";
 import { absUrl } from "@/lib/site";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AuroraBg } from "@/components/aurora-bg";
-import { HeroScene } from "@/components/hero-scene";
+import { GlobalScene } from "@/components/global-scene";
+import { HeavyMotion } from "@/components/heavy-motion";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { ResumeModal } from "@/components/resume-modal";
@@ -520,10 +521,12 @@ function Portfolio() {
       />
 
       <AuroraBg />
+      <GlobalScene />
+      <HeavyMotion />
       <SmoothScroll />
       <RevealOnScroll />
       <Nav />
-      <main id="main-content">
+      <main id="main-content" className="relative z-[1]">
         <Hero onOpenResume={openResume} />
         <StatementBanner />
         <About />
@@ -665,7 +668,6 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
         />
       </div>
       <div className="absolute inset-0 grid-bg opacity-[0.15] pointer-events-none" aria-hidden />
-      <HeroScene />
 
       <div className="relative mx-auto max-w-7xl px-6 md:px-10 w-full">
         {/* meta row */}
@@ -1782,7 +1784,7 @@ function Contact({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") 
 
 function Footer() {
   return (
-    <footer className="border-t border-border py-6 max-lg:pb-24">
+    <footer className="relative z-[1] border-t border-border py-6 max-lg:pb-24">
       <div className="mx-auto max-w-7xl px-6 md:px-10 flex flex-col md:flex-row items-center justify-between gap-4 font-mono-tight text-xs text-muted-foreground">
         <div>
           © {new Date().getFullYear()} Win Naing Soe · Crafted in Bangkok with{" "}
