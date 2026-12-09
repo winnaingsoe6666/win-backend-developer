@@ -1430,15 +1430,36 @@ function Projects() {
         <div className="mt-10 projects-scroll md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-5 scrollbar-hide">
           {featured.map((p, i) => {
             const slug = (p as { slug?: string }).slug || slugForProject(p.name);
+            const detail = slug ? PROJECT_DETAILS.find((d) => d.slug === slug) : undefined;
             const Card = (
               <article className="group relative rounded-2xl border border-border bg-background overflow-hidden hover:border-primary/50 active:scale-[0.98] transition-all h-full touch-manipulation">
                 <div className="aspect-[3/2] md:aspect-[4/3] relative overflow-hidden bg-gradient-to-br from-primary/15 via-background to-accent/10">
-                  <div className="absolute inset-0 grid-bg opacity-30" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="font-display text-4xl md:text-6xl text-primary/30 group-hover:text-primary/60 transition-colors">
-                      0{i + 1}
-                    </div>
-                  </div>
+                  {detail?.ogImage ? (
+                    <>
+                      <img
+                        src={detail.ogImage}
+                        alt={detail.ogImageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        width={1216}
+                        height={640}
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-background/40" />
+                      <div className="absolute bottom-3 right-4 font-mono-tight text-xs text-foreground/70">
+                        0{i + 1}
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="absolute inset-0 grid-bg opacity-30" />
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="font-display text-4xl md:text-6xl text-primary/30 group-hover:text-primary/60 transition-colors">
+                          0{i + 1}
+                        </div>
+                      </div>
+                    </>
+                  )}
                   <div className="absolute top-4 left-4 flex flex-wrap gap-1.5">
                     {p.tags.map((t) => (
                       <span
