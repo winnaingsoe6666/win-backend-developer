@@ -412,30 +412,61 @@ const PROJECTS = [
   },
 ];
 
-const RECOGNITION = [
+type Recognition = {
+  title: string;
+  org: string;
+  date: string;
+  note: string;
+  links?: { label: string; href: string }[];
+};
+
+const VIBECODE_VERIFY_URL = "https://vibecode.tours/verify/winnaingsoe6666/";
+
+const RECOGNITION: Recognition[] = [
   {
     title: "Anthropic Academy — 10 Course Certificates",
     org: "Anthropic Academy",
     date: "2026",
     note: "Completed 10 courses: Building with the Claude API, MCP: Advanced Topics, Introduction to MCP, Claude Code in Action, Claude Code 101, Agent Skills, Subagents, Introduction to Evals, Claude Platform 101, and Claude 101.",
+    links: [{ label: "Verify certificates", href: VIBECODE_VERIFY_URL }],
   },
   {
     title: "DataCamp — AI Engineer for Developers Associate",
     org: "DataCamp",
     date: "11 / 2026",
     note: "Certified 8 Nov 2026, valid until 7 Nov 2028. Credential ID AIEDA0011309436287.",
+    links: [
+      {
+        label: "Verify certificate",
+        href: "https://www.datacamp.com/certificate/AIEDA0011309436287",
+      },
+    ],
   },
   {
     title: "Vibe Code Tours — Cohort 1",
     org: "Vibe Code Tours (vibecode.tours/cohort/1)",
-    date: "2026 · In Progress",
+    date: "2026 · Completed",
     note: "8-chapter AI-paired coding program: Claude Code, CLAUDE.md, MCP (Context7, claude-mem, custom servers), Skills, subagents, hooks, spec-driven development (SpecKit) and AI-assisted security review.",
+    links: [
+      { label: "Verify certificate", href: VIBECODE_VERIFY_URL },
+      {
+        label: "Read my blog post",
+        href: "https://vibecode.tours/blog/winnaingsoe6666-what-broke-what-i-learned/",
+      },
+    ],
   },
   {
     title: "ITPEC — Fundamental Information Technology Engineer (FE)",
     org: "IT Professionals Examination Council, Japan",
     date: "06 / 2023",
     note: "National-level IT engineer credential under mutual recognition agreement with Japan Information-technology Promotion Agency (IPA). ID MMFE23S00159.",
+    links: [
+      {
+        label: "Verify in official passer list (PDF)",
+        href: "https://itpec.org/statsandresults/all-passers-information/Myanmar/2023S_FE.pdf",
+      },
+      { label: "ITPEC", href: "https://itpec.org/" },
+    ],
   },
   {
     title: "President's Award for Productivity & Quality Assurance",
@@ -1576,6 +1607,21 @@ function Recognition() {
                 </div>
                 <div className="text-sm text-muted-foreground mt-1">{r.org}</div>
                 <p className="text-sm mt-3 text-foreground/80">{r.note}</p>
+                {r.links && r.links.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+                    {r.links.map((l) => (
+                      <a
+                        key={l.href + l.label}
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono-tight text-xs text-primary hover:underline underline-offset-4"
+                      >
+                        {l.label} ↗
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
