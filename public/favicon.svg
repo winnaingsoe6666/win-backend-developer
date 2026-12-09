@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Win Naing Soe</title>
+  <rect width="64" height="64" rx="14" fill="#0b1410"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#5beb8e" stroke-opacity="0.35" stroke-width="3"/>
+  <g fill="none" stroke="#5beb8e" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15 H12 V49 H18" stroke-width="4.5"/>
+    <path d="M46 15 H52 V49 H46" stroke-width="4.5"/>
+    <path d="M19 20 L24.5 39 L32 26 L39.5 39 L45 20" stroke-width="5.5"/>
+  </g>
+  <rect x="25" y="43" width="14" height="4.5" rx="2.25" fill="#f28e42"/>
+</svg>
