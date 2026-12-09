@@ -1623,13 +1623,33 @@ function Recognition() {
                 Constantly expanding into Autonomous Agent Systems, Cloud Architecture, AI-assisted
                 development, advanced System Design, and deeper Financial Technology.
               </p>
+              <div className="mt-5 font-mono-tight text-[10px] uppercase tracking-widest text-muted-foreground">
+                2027 certification roadmap · AWS
+              </div>
+              <ol className="mt-2 divide-y divide-border border-y border-border">
+                {[
+                  ["Q1", "Solutions Architect – Associate", "Cloud"],
+                  ["Q2–Q3", "Security – Specialty", "Security"],
+                  ["Q4", "Machine Learning Engineer – Associate", "AI"],
+                ].map(([when, name, area]) => (
+                  <li key={name} className="flex items-baseline gap-3 py-2 text-sm">
+                    <span className="w-12 shrink-0 font-mono-tight text-[11px] text-primary">
+                      {when}
+                    </span>
+                    <span className="flex-1 text-foreground/90">{name}</span>
+                    <span className="font-mono-tight text-[10px] uppercase tracking-wider text-muted-foreground">
+                      {area}
+                    </span>
+                  </li>
+                ))}
+              </ol>
               <div className="mt-5 flex flex-wrap gap-1.5">
                 {[
                   "Anthropic Claude Code",
                   "Model Context Protocol (MCP)",
                   "SpecKit & SDD",
                   "Subagents & Superpowers",
-                  "Google Cloud (GCP)",
+                  "AWS",
                   "FinTech & Banking",
                 ].map((t) => (
                   <span
