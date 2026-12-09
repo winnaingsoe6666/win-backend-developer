@@ -7,6 +7,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { AuroraBg } from "@/components/aurora-bg";
 import { GlobalScene } from "@/components/global-scene";
 import { HeavyMotion } from "@/components/heavy-motion";
+import { Interactions } from "@/components/interactions";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { ResumeModal } from "@/components/resume-modal";
@@ -523,6 +524,7 @@ function Portfolio() {
       <AuroraBg />
       <GlobalScene />
       <HeavyMotion />
+      <Interactions />
       <SmoothScroll />
       <RevealOnScroll />
       <Nav />
