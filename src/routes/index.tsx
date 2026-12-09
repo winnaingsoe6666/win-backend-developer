@@ -5,6 +5,9 @@ import { PROJECT_DETAILS } from "@/lib/projects-data";
 import { absUrl } from "@/lib/site";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AuroraBg } from "@/components/aurora-bg";
+import { HeroScene } from "@/components/hero-scene";
+import { SmoothScroll } from "@/components/smooth-scroll";
+import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { ResumeModal } from "@/components/resume-modal";
 import {
   User,
@@ -517,6 +520,8 @@ function Portfolio() {
       />
 
       <AuroraBg />
+      <SmoothScroll />
+      <RevealOnScroll />
       <Nav />
       <main id="main-content">
         <Hero onOpenResume={openResume} />
@@ -660,6 +665,7 @@ function Hero({ onOpenResume }: { onOpenResume: (version?: "ai" | "backend") => 
         />
       </div>
       <div className="absolute inset-0 grid-bg opacity-[0.15] pointer-events-none" aria-hidden />
+      <HeroScene />
 
       <div className="relative mx-auto max-w-7xl px-6 md:px-10 w-full">
         {/* meta row */}
