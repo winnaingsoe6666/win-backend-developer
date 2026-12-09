@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { prefersReducedMotion, scrollToTarget, useScrollProgress } from "./motion";
 import { Link } from "@tanstack/react-router";
 import { PROJECT_DETAILS, type ProjectDetail } from "@/lib/projects-data";
 
@@ -292,7 +293,7 @@ function MetricsPreview({ project }: { project: ProjectDetail }) {
       <div className="grid grid-cols-1 gap-3">
         {project.metrics.map((m) => (
           <div key={m.label} className="flex items-baseline gap-3 border-b border-border pb-2">
-            <span className="text-2xl text-primary font-display">{m.value}</span>
+            <span className="text-2xl text-primary font-mono-tight font-bold">{m.value}</span>
             <span className="text-muted-foreground">{m.label}</span>
           </div>
         ))}
@@ -305,100 +306,140 @@ function MetricsPreview({ project }: { project: ProjectDetail }) {
 /* ------------------------------------------------------------------ */
 
 export function ProjectsIDE() {
-  const [active, setActive] = useState(0);
+  const [sectionRef, progress] = useScrollProgress<HTMLElement>();
+  const [desk, setDesk] = useState(false);
+  const [picked, setPicked] = useState(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const on = () => setDesk(mq.matches && !prefersReducedMotion());
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  // Desktop: scrolling through the sticky section opens the next file.
+  const active = desk ? Math.min(FILES.length - 1, Math.floor(progress * FILES.length)) : picked;
   const file = FILES[active];
   const project = PROJECT_DETAILS.find((p) => p.slug === file.slug);
 
+  const open = (i: number) => {
+    if (!desk) {
+      setPicked(i);
+      return;
+    }
+    const el = sectionRef.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const total = el.offsetHeight - window.innerHeight;
+    scrollToTarget(top + ((i + 0.5) / FILES.length) * total);
+  };
+
   return (
-    <section id="work" className="relative py-16 md:py-24 border-b border-border">
-      <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <div className="font-mono-tight text-xs text-muted-foreground">// 02 selected work</div>
-        <h2 className="mt-3 font-display text-3xl md:text-5xl font-semibold tracking-tight">
-          open a file<span className="text-primary">.</span> see what I built
-          <span className="text-primary">.</span>
-        </h2>
+    <section
+      id="work"
+      ref={sectionRef}
+      className="relative border-b border-border"
+      style={{ height: desk ? `${FILES.length * 55 + 60}vh` : undefined }}
+    >
+      <div className={desk ? "sticky top-0 h-screen flex items-center" : "py-16 md:py-24"}>
+        <div className="mx-auto max-w-7xl w-full px-6 md:px-10">
+          <div className="font-mono-tight text-xs text-muted-foreground">// 02 selected work</div>
+          <h2 className="mt-3 font-mono-tight font-bold text-3xl md:text-5xl tracking-tight">
+            open a file<span className="text-primary">.</span> see what I built
+            <span className="text-primary">.</span>
+          </h2>
 
-        <div className="mt-8 rounded-2xl border border-border bg-card/60 overflow-hidden code-surface">
-          {/* window chrome */}
-          <div className="flex items-center justify-between px-4 py-2.5 border-b border-border font-mono-tight text-[11px] text-muted-foreground">
-            <div className="flex items-center gap-1.5">
-              <span className="size-2 rounded-full bg-destructive/70" />
-              <span className="size-2 rounded-full bg-accent/70" />
-              <span className="size-2 rounded-full bg-primary/70" />
-              <span className="ml-3">win-naing-soe / work</span>
-            </div>
-            <span className="hidden sm:inline">{file.file}</span>
-          </div>
-
-          <div className="grid lg:grid-cols-[220px_minmax(0,1fr)_300px]">
-            {/* explorer */}
-            <nav
-              aria-label="Project files"
-              className="border-b lg:border-b-0 lg:border-r border-border p-3 font-mono-tight text-xs flex lg:block gap-1 overflow-x-auto"
-            >
-              <div className="hidden lg:block text-muted-foreground px-2 pb-2">v work/</div>
-              {FILES.map((f, i) => (
-                <button
-                  key={f.file}
-                  type="button"
-                  onClick={() => setActive(i)}
-                  className={`shrink-0 lg:w-full text-left flex items-center gap-2 rounded-md px-2 py-1.5 transition-colors cursor-pointer ${
-                    i === active
-                      ? "bg-primary/10 text-primary"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
-                  }`}
-                >
-                  <span className="text-[9px] uppercase w-8 shrink-0 opacity-70">{f.ext}</span>
-                  <span className="whitespace-nowrap">{f.file}</span>
-                </button>
-              ))}
-            </nav>
-
-            {/* editor */}
-            <div className="border-b lg:border-b-0 lg:border-r border-border p-4 min-w-0">
-              <pre className="font-mono-tight text-[12px] leading-6">
-                {file.lines.map((l, i) => (
-                  <div key={i} className="flex">
-                    <span className="w-8 shrink-0 text-right pr-3 text-muted-foreground/60 select-none">
-                      {i + 1}
-                    </span>
-                    <code className="whitespace-pre-wrap break-words min-w-0">
-                      <Highlight line={l} />
-                    </code>
-                  </div>
-                ))}
-              </pre>
+          <div className="mt-8 rounded-2xl border border-border bg-card/60 overflow-hidden code-surface">
+            {/* window chrome */}
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-border font-mono-tight text-[11px] text-muted-foreground">
+              <div className="flex items-center gap-1.5">
+                <span className="size-2 rounded-full bg-destructive/70" />
+                <span className="size-2 rounded-full bg-accent/70" />
+                <span className="size-2 rounded-full bg-primary/70" />
+                <span className="ml-3">win-naing-soe / work</span>
+              </div>
+              <span className="hidden sm:inline">{file.file}</span>
             </div>
 
-            {/* preview */}
-            <div className="p-4">
-              {file.preview === "ledger" && <LedgerPreview />}
-              {file.preview === "load" && <LoadPreview />}
-              {file.preview === "workers" && <WorkersPreview />}
-              {file.preview === "metrics" && project && <MetricsPreview project={project} />}
-            </div>
-          </div>
-
-          {/* status bar */}
-          <div className="flex items-center justify-between gap-3 px-4 py-2 border-t border-border font-mono-tight text-[11px] text-muted-foreground">
-            <span className="truncate">
-              <span className="text-primary">●</span> main ·{" "}
-              {project?.stack.slice(0, 4).join(" · ")}
-            </span>
-            {project && (
-              <Link
-                to="/work/$slug"
-                params={{ slug: project.slug }}
-                className="shrink-0 text-primary hover:underline"
+            <div className="grid lg:grid-cols-[220px_minmax(0,1fr)_300px] lg:h-[340px]">
+              {/* explorer */}
+              <nav
+                aria-label="Project files"
+                className="border-b lg:border-b-0 lg:border-r border-border p-3 font-mono-tight text-xs flex lg:block gap-1 overflow-x-auto"
               >
-                read case study →
-              </Link>
-            )}
+                <div className="hidden lg:block text-muted-foreground px-2 pb-2">v work/</div>
+                {FILES.map((f, i) => (
+                  <button
+                    key={f.file}
+                    type="button"
+                    aria-current={i === active}
+                    onClick={() => open(i)}
+                    className={`shrink-0 lg:w-full text-left flex items-center gap-2 rounded-md px-2 py-1.5 transition-colors cursor-pointer ${
+                      i === active
+                        ? "bg-primary/10 text-primary"
+                        : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
+                    }`}
+                  >
+                    <span className="text-[9px] uppercase w-8 shrink-0 opacity-70">{f.ext}</span>
+                    <span className="whitespace-nowrap">{f.file}</span>
+                  </button>
+                ))}
+              </nav>
+
+              {/* editor: lines type in when a file opens */}
+              <div className="border-b lg:border-b-0 lg:border-r border-border p-4 min-w-0 overflow-hidden">
+                <pre key={file.file} className="font-mono-tight text-[12px] leading-6">
+                  {file.lines.map((l, i) => (
+                    <div
+                      key={i}
+                      className="flex v2-type-line"
+                      style={{ animationDelay: `${i * 45}ms` }}
+                    >
+                      <span className="w-8 shrink-0 text-right pr-3 text-muted-foreground/60 select-none">
+                        {i + 1}
+                      </span>
+                      <code className="whitespace-pre-wrap break-words min-w-0">
+                        <Highlight line={l} />
+                      </code>
+                    </div>
+                  ))}
+                </pre>
+              </div>
+
+              {/* preview */}
+              <div className="p-4 overflow-hidden">
+                {file.preview === "ledger" && <LedgerPreview />}
+                {file.preview === "load" && <LoadPreview />}
+                {file.preview === "workers" && <WorkersPreview />}
+                {file.preview === "metrics" && project && <MetricsPreview project={project} />}
+              </div>
+            </div>
+
+            {/* status bar */}
+            <div className="flex items-center justify-between gap-3 px-4 py-2 border-t border-border font-mono-tight text-[11px] text-muted-foreground">
+              <span className="truncate">
+                <span className="text-primary">●</span> main · {file.file} ·{" "}
+                {project?.stack.slice(0, 3).join(" · ")}
+              </span>
+              <span className="hidden lg:inline shrink-0">
+                {desk && active < FILES.length - 1 ? "scroll to open the next file" : ""}
+              </span>
+              {project && (
+                <Link
+                  to="/work/$slug"
+                  params={{ slug: project.slug }}
+                  className="shrink-0 text-primary hover:underline"
+                >
+                  read case study →
+                </Link>
+              )}
+            </div>
           </div>
+          <p className="mt-3 font-mono-tight text-[11px] text-muted-foreground">
+            // snippets are short sketches of each project, not production code.
+          </p>
         </div>
-        <p className="mt-3 font-mono-tight text-[11px] text-muted-foreground">
-          // snippets are short sketches of each project, not production code.
-        </p>
       </div>
     </section>
   );

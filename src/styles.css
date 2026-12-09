@@ -1060,3 +1060,105 @@ a[target="_blank"]::after {
 :root:not(.theme-light):not(.theme-sunset) #top > .grid-bg {
   display: none;
 }
+
+/* ----------------------------- /v2 PROTOTYPE: terminal cursor ----------------------------- */
+.v2-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  pointer-events: none;
+  will-change: transform;
+}
+html.v2-has-cursor,
+html.v2-has-cursor a,
+html.v2-has-cursor button,
+html.v2-has-cursor canvas {
+  cursor: none;
+}
+.v2-cursor__x,
+.v2-cursor__y {
+  position: absolute;
+  background: var(--color-foreground);
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+.v2-cursor__x {
+  left: -8px;
+  top: 0;
+  width: 17px;
+  height: 1px;
+}
+.v2-cursor__y {
+  left: 0;
+  top: -8px;
+  width: 1px;
+  height: 17px;
+}
+.v2-cursor__u {
+  position: absolute;
+  left: 5px;
+  top: 3px;
+  font: 700 12px/1 var(--font-mono);
+  color: var(--color-primary);
+}
+.v2-cursor__l,
+.v2-cursor__r {
+  position: absolute;
+  top: -8px;
+  font: 400 14px/1 var(--font-mono);
+  color: var(--color-foreground);
+  opacity: 0;
+  transition:
+    opacity 0.18s,
+    transform 0.18s;
+}
+.v2-cursor__l {
+  left: -18px;
+  transform: translateX(4px);
+}
+.v2-cursor__r {
+  left: 12px;
+  transform: translateX(-4px);
+}
+.v2-cursor.is-hover .v2-cursor__l,
+.v2-cursor.is-hover .v2-cursor__r {
+  opacity: 1;
+  transform: none;
+}
+.v2-cursor.is-hover .v2-cursor__x,
+.v2-cursor.is-hover .v2-cursor__y {
+  opacity: 0.45;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* /v2: code lines type in */
+@keyframes v2-type-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.v2-type-line {
+  opacity: 0;
+  animation: v2-type-in 0.35s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-type-line {
+    opacity: 1;
+    animation: none;
+  }
+}

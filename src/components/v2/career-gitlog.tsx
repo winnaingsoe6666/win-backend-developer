@@ -201,6 +201,8 @@ export function CareerGitLog() {
   const listRef = useRef<HTMLOListElement | null>(null);
   const [visible, setVisible] = useState(0);
 
+  // The graph "draws" as you scroll: each row appears once it passes
+  // 85% of the viewport height.
   useEffect(() => {
     const el = listRef.current;
     if (!el) return;
@@ -208,29 +210,23 @@ export function CareerGitLog() {
       setVisible(COMMITS.length);
       return;
     }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          let n = 0;
-          const id = window.setInterval(() => {
-            n += 1;
-            setVisible(n);
-            if (n >= COMMITS.length) window.clearInterval(id);
-          }, 110);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.15 },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
+    let raf = 0;
+    const tick = () => {
+      const r = el.getBoundingClientRect();
+      const line = window.innerHeight * 0.85;
+      const n = Math.max(0, Math.min(COMMITS.length, Math.ceil((line - r.top) / ROW)));
+      setVisible((v) => (n > v ? n : v));
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   return (
     <section id="career" className="relative py-16 md:py-24 border-b border-border">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="font-mono-tight text-xs text-muted-foreground">// 03 career</div>
-        <h2 className="mt-3 font-display text-3xl md:text-5xl font-semibold tracking-tight">
+        <h2 className="mt-3 font-mono-tight font-bold text-3xl md:text-5xl tracking-tight">
           six years<span className="text-primary">.</span> one clean history
           <span className="text-primary">.</span>
         </h2>
